@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="VeloForge cycling parts and accessories for road, gravel and mountain bikes.">
+    <title>Shop | VeloForge</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="page-shop">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="notice-bar"><span>BIKE PARTS AND ACCESSORIES</span><span>Road · Gravel · Mountain bike</span>
+    </div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="VeloForge home">
+          <video class="brand-logo" autoplay muted playsinline preload="metadata" poster="images/veloforge-logo.png" aria-hidden="true">
+            <source src="images/veloforge-logo.webm" type="video/webm">
+          </video>
+          <img class="brand-logo-still" src="images/veloforge-logo.png" alt="" aria-hidden="true">
+          <span class="brand-word">VELO<span>FORGE</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="shop.html" aria-current="page">Shop</a>
+          <a href="about.html">About / Contact</a>
+        </nav>
+        <button class="basket-trigger" type="button" data-open-cart aria-label="Open basket"><span aria-hidden="true">▣</span> Basket <span class="cart-count" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="shop-intro">
+        <div class="container">
+          <p class="subtitle">BIKE PARTS</p>
+          <div class="intro-row">
+            <h1>Gear for every ride<span class="accent">.</span>
+            </h1>
+            <p>Find parts and accessories for your bike. Check the sizes and compatibility notes before choosing.</p>
+          </div>
+        </div>
+      </section>
+      <section class="container shop-section" id="products">
+        <div class="shop-toolbar">
+          <div>
+            <p class="subtitle">SHOP PRODUCTS</p>
+            <h2>All products <span id="product-count" class="count-label">6 items</span>
+            </h2>
+          </div>
+          <div class="shop-tools">
+            <label class="search-box"><span class="visually-hidden">Search products</span><span aria-hidden="true">⌕</span>
+              <input type="search" id="search" placeholder="Search the shop...">
+            </label>
+            <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">☷ Filters</button>
+            <label class="sort-wrap">Sort <select id="sort">
+                <option value="name">Name A–Z</option>
+                <option value="price-up">Price: low to high</option>
+                <option value="price-down">Price: high to low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="shop-layout">
+          <aside class="filter-panel" id="filters" aria-label="Product filters">
+            <div class="filter-heading">
+              <h3>Filter products</h3>
+              <button id="clear-filters" type="button">Clear all</button>
+            </div>
+            <form id="filter-form">
+              <label for="bike-type">Riding type</label>
+              <select id="bike-type">
+                <option value="">All bikes</option>
+                <option value="road">Road</option>
+                <option value="gravel">Gravel</option>
+                <option value="mountain">Mountain bike</option>
+              </select>
+              <label for="product-type">Product type</label>
+              <select id="product-type">
+                <option value="">All products</option>
+                <option value="helmets">Helmets</option>
+                <option value="pedals">Pedals</option>
+                <option value="tyres">Tyres</option>
+                <option value="clothing">Clothing</option>
+                <option value="accessories">Accessories</option>
+              </select>
+              <label for="product-size">Size / fit</label>
+              <select id="product-size">
+                <option value="">All sizes</option>
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+                <option value="700x40">700 × 40c tyre</option>
+                <option value="9/16">9/16-inch pedals</option>
+                <option value="standard">Standard fit</option>
+              </select>
+              <label for="price-range">Price</label>
+              <select id="price-range">
+                <option value="">Any price</option>
+                <option value="under20">Under £20</option>
+                <option value="20-50">£20–£50</option>
+                <option value="over50">Over £50</option>
+              </select>
+              <label for="brand">Brand</label>
+              <select id="brand">
+                <option value="">All brands</option>
+                <option value="veloforge">VeloForge</option>
+              </select>
+              <label class="check-filter">
+                <input id="in-stock" type="checkbox"> In stock only</label>
+            </form>
+          </aside>
+          <div class="products-area">
+            <p class="filter-feedback" id="filter-feedback" role="status">Showing all example products.</p>
+            <div class="product-grid" id="product-grid">
+              <article class="product-card" id="helmet" data-name="road cycling helmet" data-bike="road gravel" data-type="helmets" data-size="medium" data-brand="veloforge" data-price="34.99" data-stock="true">
+                <a class="product-image" href="shop.html#helmet">
+                  <img src="images/products/helmet.jpg" alt="Cyclist adjusting their cycling helmet" loading="lazy"><span class="product-label">Road favourite</span></a>
+                <div class="product-info">
+                  <p class="product-type">Helmet <span>·</span> Road / Gravel</p>
+                  <h3>Road Cycling Helmet</h3>
+                  <p class="product-description">Lightweight helmet with airflow vents and an adjustable dial.</p>
+                  <p class="product-fit">Example size M, 54–58 cm. Measure your head before choosing.</p>
+                  <div class="product-bottom"><strong>£34.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="helmet">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="product-card" id="pedals" data-name="flat mtb pedals" data-bike="mountain gravel" data-type="pedals" data-size="9/16" data-brand="veloforge" data-price="24.99" data-stock="true">
+                <a class="product-image" href="shop.html#pedals">
+                  <img src="images/products/pedals.jpg" alt="Close-up of a bicycle pedal and chain gear" loading="lazy"><span class="product-label">Trail ready</span></a>
+                <div class="product-info">
+                  <p class="product-type">Pedals <span>·</span> MTB / Gravel</p>
+                  <h3>Flat MTB Pedals</h3>
+                  <p class="product-description">Wide flat pedals with grip pins for trail and everyday riding.</p>
+                  <p class="product-fit">Example 9/16-inch axle. Check your crank threads first.</p>
+                  <div class="product-bottom"><strong>£24.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="pedals">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="product-card" id="tyres" data-name="gravel tyre" data-bike="gravel" data-type="tyres" data-size="700x40" data-brand="veloforge" data-price="29.99" data-stock="true">
+                <a class="product-image" href="shop.html#tyres">
+                  <img src="images/products/tyres.jpg" alt="Close-up of bicycle tyre tread and spokes" loading="lazy"><span class="product-label">Gravel pick</span></a>
+                <div class="product-info">
+                  <p class="product-type">Tyres <span>·</span> Gravel</p>
+                  <h3>Gravel Tyre</h3>
+                  <p class="product-description">Mixed-surface tread for gravel paths and tarmac.</p>
+                  <p class="product-fit">700 × 40c (40-622). Check rim size and frame clearance.</p>
+                  <div class="product-bottom"><strong>£29.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="tyres">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="product-card" id="gloves" data-name="cycling gloves" data-bike="road gravel mountain" data-type="clothing" data-size="small medium large" data-brand="veloforge" data-price="12.99" data-stock="true">
+                <a class="product-image" href="shop.html#gloves">
+                  <img src="images/products/gloves.jpg" alt="Gloved hands holding gravel-bike handlebars" loading="lazy"><span class="product-label">Everyday essential</span></a>
+                <div class="product-info">
+                  <p class="product-type">Clothing <span>·</span> Road / Gravel / MTB</p>
+                  <h3>Cycling Gloves</h3>
+                  <p class="product-description">Comfortable gloves with breathable fabric and padded palms.</p>
+                  <p class="product-fit">Sizes S, M and L. Check your palm measurement.</p>
+                  <div class="product-bottom"><strong>£12.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="gloves">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="product-card" id="bottle-cage" data-name="bottle cage" data-bike="road gravel mountain" data-type="accessories" data-size="standard" data-brand="veloforge" data-price="8.99" data-stock="true">
+                <a class="product-image" href="shop.html#bottle-cage">
+                  <img src="images/products/bottle-cage.jpg" alt="Water bottles in cages on a bicycle" loading="lazy"><span class="product-label">Under £10</span></a>
+                <div class="product-info">
+                  <p class="product-type">Accessories <span>·</span> Road / Gravel / MTB</p>
+                  <h3>Bottle Cage</h3>
+                  <p class="product-description">Lightweight cage for standard cycling bottles.</p>
+                  <p class="product-fit">Fits frames with standard two-bolt bottle-cage mounts.</p>
+                  <div class="product-bottom"><strong>£8.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="bottle-cage">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="product-card" id="lights" data-name="front and rear bike lights" data-bike="road gravel mountain" data-type="accessories" data-size="standard" data-brand="veloforge" data-price="19.99" data-stock="true">
+                <a class="product-image" href="shop.html#lights">
+                  <img src="images/products/lights.jpg" alt="Close-up of a bicycle headlight" loading="lazy"><span class="product-label">Ride visible</span></a>
+                <div class="product-info">
+                  <p class="product-type">Accessories <span>·</span> Road / Gravel / MTB</p>
+                  <h3>Front and Rear Bike Lights</h3>
+                  <p class="product-description">Rechargeable front and rear lights for better visibility.</p>
+                  <p class="product-fit">Check handlebar and seatpost sizes for the mounts.</p>
+                  <div class="product-bottom"><strong>£19.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="lights">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="empty-results" id="empty-results" hidden>
+              <h3>Nothing matches those filters.</h3>
+              <p>Try a different search or clear the filters.</p>
+              <button type="button" class="button button-dark" id="empty-clear">Clear filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container gallery-section">
+        <div class="section-header">
+          <div>
+            <p class="subtitle">A CLOSER LOOK</p>
+            <h2>From the workshop.</h2>
+          </div>
+          <p>Example imagery used to show the product range.</p>
+        </div>
+        <div class="gallery-grid">
+          <a href="images/products/tyres.jpg" target="_blank" rel="noopener" aria-label="Open close-up tyre photograph">
+            <img src="images/products/tyres.jpg" alt="Bicycle tyre tread close-up" loading="lazy"></a>
+          <a href="images/products/pedals.jpg" target="_blank" rel="noopener" aria-label="Open pedal photograph">
+            <img src="images/products/pedals.jpg" alt="Bicycle pedals close-up" loading="lazy"></a>
+          <a href="images/products/lights.jpg" target="_blank" rel="noopener" aria-label="Open lights photograph">
+            <img src="images/products/lights.jpg" alt="Bike front light close-up" loading="lazy"></a>
+        </div>
+      </section>
+      <section class="container shop-note" id="basket">
+        <div>
+          <p class="subtitle">NEED A HAND?</p>
+          <h2>Not sure which part fits?</h2>
+          <p>See the sizes and fit notes next to each product, or ask us a question.</p>
+        </div>
+        <div>
+          <button class="button button-dark" type="button" data-open-cart>View your basket</button><a class="text-link" href="about.html#contact">Ask a question ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div><a href="index.html" class="footer-brand">VELO<span>FORGE</span></a>
+          <p>Bike parts, gear and accessories for wherever you ride.</p>
+        </div>
+        <div>
+          <h2>Explore</h2><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About / Contact</a>
+        </div>
+        <div>
+          <h2>Information</h2><a href="about.html#contact">Contact</a><a href="about.html#privacy">Privacy</a><a href="about.html#accessibility">Accessibility</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 VeloForge</span><span>Coursework prototype · Sample products and prices · No real orders</span>
+      </div>
+    </footer>
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-top">
+        <div>
+          <p class="subtitle">BASKET</p>
+          <h2 id="cart-title">Your basket</h2>
+        </div>
+        <button type="button" class="close-cart" data-close-cart aria-label="Close basket">✕</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+      </div>
+      <div class="cart-bottom">
+        <div class="cart-total"><span>Total</span><strong id="cart-total">£0.00</strong>
+        </div>
+        <p>This is a demo shop. You cannot place or pay for a real order.</p>
+        <button class="button button-primary button-full" type="button" data-close-cart>Continue shopping</button>
+      </div>
+    </dialog>
+    <script src="site.js"></script>
+  </body>
+</html>
+

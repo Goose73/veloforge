@@ -19,7 +19,34 @@ const products = {
   tyres: { name: "Gravel Tyre", price: 29.99, photo: "tyres.jpg" },
   gloves: { name: "Cycling Gloves", price: 12.99, photo: "gloves.jpg" },
   "bottle-cage": { name: "Bottle Cage", price: 8.99, photo: "bottle-cage.jpg" },
-  lights: { name: "Front and Rear Bike Lights", price: 19.99, photo: "lights.jpg" }
+  lights: { name: "Lezyne Mega Drive 2400+ Front Light", price: 99.99, photo: "lights.jpg" },
+  "rear-light": { name: "Lezyne Strip Pro Ai Alert 400+ Rear Light", price: 49.99, photo: "rear-light.jpg" },
+  "light-set": { name: "Lezyne Hecto Drive / Femto Light Set", price: 39.99, photo: "light-set.jpg" },
+  "pocket-pump": { name: "Lezyne Pocket Drive Mini Pump", price: 24.99, photo: "pocket-pump.jpg" },
+  "floor-pump": { name: "Lezyne Sport Floor Drive Pump", price: 39.99, photo: "floor-pump.jpg" },
+  "mtb-pump": { name: "Lezyne Pocket Drive HV Pump", price: 27.99, photo: "mtb-pump.jpg" },
+  "multi-tool": { name: "Lezyne V Pro 17 Multitool", price: 29.99, photo: "multi-tool.jpg" },
+  "torque-tool": { name: "Lezyne Pocket Torque Drive", price: 49.99, photo: "torque-tool.jpg" },
+  "tyre-levers": { name: "Lezyne Power Tyre Levers", price: 5.99, photo: "tyre-levers.jpg" },
+  "tubeless-kit": { name: "Lezyne Pro Tubeless Repair Kit", price: 24.99, photo: "tubeless-kit.jpg" },
+  "saddle-bag": { name: "Lezyne Road Caddy Saddle Bag", price: 19.99, photo: "saddle-bag.jpg" },
+  "frame-bag": { name: "Lezyne Frame Caddy Bag", price: 39.99, photo: "frame-bag.jpg" },
+  "top-tube-bag": { name: "Lezyne Aero Energy Caddy", price: 24.99, photo: "top-tube-bag.jpg" },
+  "bottle": { name: "Muc-Off Elite Fly Water Bottle", price: 9.99, photo: "bottle.jpg" },
+  "bike-cleaner": { name: "Muc-Off Bike Cleaner", price: 11.99, photo: "bike-cleaner.jpg" },
+  "chain-cleaner": { name: "Muc-Off Bio Chain Cleaner 400ml", price: 12.99, photo: "chain-cleaner.jpg" },
+  "brush-set": { name: "Muc-Off Premium Brush Set", price: 19.99, photo: "brush-set.jpg" },
+  "sealant": { name: "Muc-Off Road and Gravel Tubeless Sealant", price: 14.99, photo: "sealant.jpg" },
+  "valves": { name: "Muc-Off V2 Tubeless Valves", price: 24.99, photo: "valves.jpg" },
+  "jersey": { name: "Muc-Off Short Sleeve Rider Jersey", price: 39.99, photo: "jersey.jpg" },
+  "mtb-shorts": { name: "Muc-Off Mountain Bike Shorts", price: 49.99, photo: "mtb-shorts.jpg" },
+  "socks": { name: "Muc-Off Bolt Cycling Socks", price: 12.99, photo: "socks.jpg" },
+  "bar-tape": { name: "Wolf Tooth Supple Lite Bar Tape", price: 29.99, photo: "bar-tape.jpg" },
+  "grips": { name: "Wolf Tooth Karv Grips V2", price: 24.99, photo: "grips.jpg" },
+  "clipless-pedals": { name: "Wolf Tooth DEL Gravel Clipless Pedals", price: 129.99, photo: "clipless-pedals.jpg" },
+  "flat-trail-pedals": { name: "Wolf Tooth Waveform Flat Pedals", price: 79.99, photo: "flat-trail-pedals.jpg" },
+  "chainring": { name: "Wolf Tooth 104 BCD Chainring", price: 49.99, photo: "chainring.jpg" },
+  "seat-clamp": { name: "Wolf Tooth Dual Bolt Seatpost Clamp", price: 24.99, photo: "seat-clamp.jpg" }
 };
 
 function pounds(number) {
@@ -158,18 +185,25 @@ if (filterForm && productGrid) {
   const sort = document.querySelector("#sort");
 
   // Category cards on Home link here with ?bike=road etc.
-  const requestedBike = new URLSearchParams(window.location.search).get("bike");
+  const params = new URLSearchParams(window.location.search);
+  const requestedBike = params.get("bike");
+  const requestedCategory = params.get("category");
+  if (Array.from(productType.options).some(option => option.value === requestedCategory)) productType.value = requestedCategory;
   if (["road", "gravel", "mountain"].includes(requestedBike)) {
     bikeType.value = requestedBike;
   }
 
   function filterProducts() {
+    document.querySelectorAll(".shop-categories a").forEach(link => {
+      if (link.dataset.category === productType.value) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
     const query = search.value.trim().toLowerCase();
     let count = 0;
 
     cards.forEach(function (card) {
       const price = Number(card.dataset.price);
-      const matchesSearch = card.dataset.name.includes(query);
+      const matchesSearch = (card.dataset.name + " " + card.textContent).toLowerCase().includes(query);
       const matchesBike = !bikeType.value || card.dataset.bike.split(" ").includes(bikeType.value);
       const matchesType = !productType.value || card.dataset.type === productType.value;
       const matchesSize = !productSize.value || card.dataset.size.split(" ").includes(productSize.value);

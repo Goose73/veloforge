@@ -175,37 +175,93 @@ const productGrid = document.querySelector("#product-grid");
 
 if (filterForm && productGrid) {
   const cards = Array.from(productGrid.querySelectorAll(".product-card"));
+  const departments = Array.from(productGrid.querySelectorAll(".catalogue-department"));
+  const groups = Array.from(productGrid.querySelectorAll(".catalogue-group"));
   const search = document.querySelector("#search");
   const bikeType = document.querySelector("#bike-type");
+  const department = document.querySelector("#department");
   const productType = document.querySelector("#product-type");
   const productSize = document.querySelector("#product-size");
+  const sizeHelp = document.querySelector("#size-help");
+  const clearSize = document.querySelector("#clear-size");
   const priceRange = document.querySelector("#price-range");
   const brand = document.querySelector("#brand");
   const inStock = document.querySelector("#in-stock");
   const sort = document.querySelector("#sort");
 
-  // Category cards on Home link here with ?bike=road etc.
-  const params = new URLSearchParams(window.location.search);
-  const requestedBike = params.get("bike");
-  const requestedCategory = params.get("category");
-  if (Array.from(productType.options).some(option => option.value === requestedCategory)) productType.value = requestedCategory;
-  if (["road", "gravel", "mountain"].includes(requestedBike)) {
-    bikeType.value = requestedBike;
+  const sizeNames = {
+    "helmet-m": "Helmet M (54–58 cm)",
+    "clothing-s": "Clothing S – Small",
+    "clothing-m": "Clothing M – Medium",
+    "clothing-l": "Clothing L – Large",
+    "700x40": "700 × 40c tyre (40-622)",
+    "9/16": "9/16-inch pedal thread",
+    "104-bcd": "104 mm chainring BCD"
+  };
+
+  const categoryDepartments = {};
+  groups.forEach(group => {
+    categoryDepartments[group.dataset.group] = group.closest(".catalogue-department").dataset.dept;
+  });
+
+  function updateTypes() {
+    for (const option of productType.options) {
+      const allowed = !option.value || !department.value || categoryDepartments[option.value] === department.value;
+      option.hidden = !allowed;
+      option.disabled = !allowed;
+    }
+    for (const group of productType.querySelectorAll("optgroup")) {
+      group.hidden = Array.from(group.children).every(option => option.disabled);
+    }
+    if (productType.selectedOptions[0]?.disabled) productType.value = "";
   }
 
+  function inCategory(card) {
+    return (!department.value || categoryDepartments[card.dataset.type] === department.value) &&
+      (!productType.value || card.dataset.type === productType.value);
+  }
+
+  function updateSizes() {
+    const previous = productSize.value;
+    const available = cards.filter(inCategory);
+    const sizes = Object.keys(sizeNames).filter(size => available.some(card => card.dataset.size.split(" ").includes(size)));
+    productSize.replaceChildren(new Option("Any size", ""));
+    sizes.forEach(size => {
+      const count = available.filter(card => card.dataset.size.split(" ").includes(size)).length;
+      productSize.add(new Option(sizeNames[size] + " (" + count + ")", size));
+    });
+    productSize.value = sizes.includes(previous) ? previous : "";
+    productSize.disabled = sizes.length === 0;
+    clearSize.hidden = !productSize.value;
+    sizeHelp.textContent = sizes.length === 0
+      ? "No specific sizes listed in this group. Check each product’s fit notes."
+      : "Only listed sizes are shown. Check the product’s fit notes before choosing.";
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  if (Array.from(department.options).some(o => o.value === params.get("department"))) department.value = params.get("department");
+  if (Array.from(productType.options).some(o => o.value === params.get("category"))) {
+    productType.value = params.get("category");
+    if (productType.value) department.value = categoryDepartments[productType.value];
+  }
+  if (["road", "gravel", "mountain"].includes(params.get("bike"))) bikeType.value = params.get("bike");
+  updateTypes();
+  updateSizes();
+
   function filterProducts() {
-    document.querySelectorAll(".shop-categories a").forEach(link => {
-      if (link.dataset.category === productType.value) link.setAttribute("aria-current", "true");
+    document.querySelectorAll(".department-menu a").forEach(link => {
+      const active = link.hasAttribute("data-category")
+        ? link.dataset.category === productType.value && link.dataset.department === department.value
+        : !productType.value && link.dataset.department === department.value;
+      if (active) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
     const query = search.value.trim().toLowerCase();
     let count = 0;
-
-    cards.forEach(function (card) {
+    cards.forEach(card => {
       const price = Number(card.dataset.price);
       const matchesSearch = (card.dataset.name + " " + card.textContent).toLowerCase().includes(query);
       const matchesBike = !bikeType.value || card.dataset.bike.split(" ").includes(bikeType.value);
-      const matchesType = !productType.value || card.dataset.type === productType.value;
       const matchesSize = !productSize.value || card.dataset.size.split(" ").includes(productSize.value);
       const matchesBrand = !brand.value || card.dataset.brand === brand.value;
       const matchesStock = !inStock.checked || card.dataset.stock === "true";
@@ -213,39 +269,75 @@ if (filterForm && productGrid) {
         (priceRange.value === "under20" && price < 20) ||
         (priceRange.value === "20-50" && price >= 20 && price <= 50) ||
         (priceRange.value === "over50" && price > 50);
-
-      const show = matchesSearch && matchesBike && matchesType &&
-        matchesSize && matchesBrand && matchesStock && matchesPrice;
+      const show = matchesSearch && matchesBike && inCategory(card) && matchesSize && matchesBrand && matchesStock && matchesPrice;
       card.hidden = !show;
       if (show) count++;
     });
 
-    const sorted = cards.slice().sort(function (a, b) {
-      if (sort.value === "price-up") return Number(a.dataset.price) - Number(b.dataset.price);
-      if (sort.value === "price-down") return Number(b.dataset.price) - Number(a.dataset.price);
-      return a.dataset.name.localeCompare(b.dataset.name);
+    groups.forEach(group => {
+      const grid = group.querySelector(".product-grid");
+      const groupCards = Array.from(grid.querySelectorAll(".product-card"));
+      groupCards.sort((a,b) => {
+        if (sort.value === "price-up") return Number(a.dataset.price) - Number(b.dataset.price);
+        if (sort.value === "price-down") return Number(b.dataset.price) - Number(a.dataset.price);
+        return a.dataset.name.localeCompare(b.dataset.name);
+      }).forEach(card => grid.appendChild(card));
+      const number = groupCards.filter(card => !card.hidden).length;
+      group.hidden = number === 0;
+      group.querySelector(".group-count").textContent = number + (number === 1 ? " item" : " items");
     });
-    sorted.forEach(function (card) { productGrid.appendChild(card); });
-
+    departments.forEach(section => {
+      const number = section.querySelectorAll(".product-card:not([hidden])").length;
+      section.hidden = number === 0;
+      section.querySelector(".department-count").textContent = number + (number === 1 ? " item" : " items");
+    });
+    document.querySelector("#catalogue-title").textContent = productType.value ? productType.selectedOptions[0].textContent : department.value ? department.selectedOptions[0].textContent : "All products";
     document.querySelector("#product-count").textContent = count + (count === 1 ? " item" : " items");
-    document.querySelector("#filter-feedback").textContent =
-      count === cards.length ? "Showing all example products." : "Showing " + count + " matching products.";
+    document.querySelector("#filter-feedback").textContent = count === cards.length ? "Showing all example products." : "Showing " + count + " matching products.";
     document.querySelector("#empty-results").hidden = count !== 0;
+    clearSize.hidden = !productSize.value;
   }
 
   function clearFilters() {
     filterForm.reset();
     search.value = "";
     sort.value = "name";
+    updateTypes();
+    updateSizes();
     history.replaceState(null, "", window.location.pathname + window.location.hash);
     filterProducts();
   }
-
+  department.addEventListener("change", () => {
+    productType.value = "";
+    productSize.value = "";
+    updateTypes();
+    updateSizes();
+  });
+  productType.addEventListener("change", () => {
+    if (productType.value) department.value = categoryDepartments[productType.value];
+    productSize.value = "";
+    updateTypes();
+    updateSizes();
+  });
   filterForm.addEventListener("change", filterProducts);
   search.addEventListener("input", filterProducts);
   sort.addEventListener("change", filterProducts);
+  clearSize.addEventListener("click", () => { productSize.value = ""; filterProducts(); });
   document.querySelector("#clear-filters").addEventListener("click", clearFilters);
   document.querySelector("#empty-clear").addEventListener("click", clearFilters);
+
+  document.querySelectorAll(".department-menu a").forEach(link => link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    clearFilters();
+    department.value = link.dataset.department;
+    productType.value = link.dataset.category || "";
+    updateTypes();
+    updateSizes();
+    filterProducts();
+    history.replaceState(null, "", link.href);
+    document.querySelector("#products").scrollIntoView({block:"start"});
+  }));
 
   const filterToggle = document.querySelector("#filter-toggle");
   const filterPanel = document.querySelector("#filters");
@@ -253,12 +345,10 @@ if (filterForm && productGrid) {
     const open = filterPanel.classList.toggle("is-open");
     filterToggle.setAttribute("aria-expanded", String(open));
   });
-
+  const directory = document.querySelector(".shop-directory");
+  if (window.matchMedia("(max-width: 600px)").matches && directory) directory.open = false;
   filterProducts();
-
-  if (window.location.hash === "#basket") {
-    cartDialog.showModal();
-  }
+  if (window.location.hash === "#basket") cartDialog.showModal();
 }
 
 // The contact form is a demonstration, so no data is sent or saved.

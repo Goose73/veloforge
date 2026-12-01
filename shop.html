@@ -45,7 +45,7 @@
         <div class="shop-toolbar">
           <div>
             <p class="subtitle">SHOP PRODUCTS</p>
-            <h2>All products <span id="product-count" class="count-label">33 items</span>
+            <h2><span id="catalogue-title">All products</span> <span id="product-count" class="count-label">33 items</span>
             </h2>
           </div>
           <div class="shop-tools">
@@ -53,7 +53,7 @@
               <input type="search" id="search" placeholder="Search the shop...">
             </label>
             <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">☷ Filters</button>
-            <label class="sort-wrap">Sort <select id="sort">
+            <label class="sort-wrap">Sort within groups <select id="sort">
                 <option value="name">Name A–Z</option>
                 <option value="price-up">Price: low to high</option>
                 <option value="price-down">Price: high to low</option>
@@ -61,20 +61,33 @@
             </label>
           </div>
         </div>
-        <nav class="shop-categories" aria-label="Shop categories">
-  <a href="shop.html#products" data-category="">All products</a>
-  <a href="shop.html?category=lights#products" data-category="lights">Lights</a>
-  <a href="shop.html?category=helmets#products" data-category="helmets">Helmets</a>
-  <a href="shop.html?category=pedals#products" data-category="pedals">Pedals</a>
-  <a href="shop.html?category=tyres#products" data-category="tyres">Tyres &amp; tubeless</a>
-  <a href="shop.html?category=components#products" data-category="components">Bike components</a>
-  <a href="shop.html?category=clothing#products" data-category="clothing">Clothing</a>
-  <a href="shop.html?category=pumps#products" data-category="pumps">Pumps</a>
-  <a href="shop.html?category=tools#products" data-category="tools">Tools</a>
-  <a href="shop.html?category=maintenance#products" data-category="maintenance">Cleaning &amp; care</a>
-  <a href="shop.html?category=bags#products" data-category="bags">Bags &amp; storage</a>
-  <a href="shop.html?category=accessories#products" data-category="accessories">Accessories</a>
-</nav>
+        <details class="shop-directory" open><summary>Browse departments</summary>
+<nav class="department-menu" aria-label="Shop departments">
+  <a class="all-departments" href="shop.html#products" data-department="" data-category="">Shop all products</a>
+  <div class="department-links">
+    <div class="department-link"><h3><a href="shop.html?department=accessories#products" data-department="accessories">Accessories</a></h3>
+      <a href="shop.html?category=lights#products" data-department="accessories" data-category="lights">Lighting</a>
+      <a href="shop.html?category=bags#products" data-department="accessories" data-category="bags">Bags &amp; storage</a>
+      <a href="shop.html?category=accessories#products" data-department="accessories" data-category="accessories">Bottles &amp; cages</a>
+      <a href="shop.html?category=pumps#products" data-department="accessories" data-category="pumps">Pumps</a>
+    </div>
+    <div class="department-link"><h3><a href="shop.html?department=clothing#products" data-department="clothing">Clothing &amp; helmets</a></h3>
+      <a href="shop.html?category=clothing#products" data-department="clothing" data-category="clothing">Cycling clothing</a>
+      <a href="shop.html?category=helmets#products" data-department="clothing" data-category="helmets">Helmets</a>
+    </div>
+    <div class="department-link"><h3><a href="shop.html?department=components#products" data-department="components">Bike components</a></h3>
+      <a href="shop.html?category=components#products" data-department="components" data-category="components">Bars, grips &amp; other parts</a>
+      <a href="shop.html?category=pedals#products" data-department="components" data-category="pedals">Pedals</a>
+    </div>
+    <div class="department-link"><h3><a href="shop.html?department=wheels#products" data-department="wheels">Wheels &amp; tyres</a></h3>
+      <a href="shop.html?category=tyres#products" data-department="wheels" data-category="tyres">Tyres &amp; tubeless</a>
+    </div>
+    <div class="department-link"><h3><a href="shop.html?department=workshop#products" data-department="workshop">Workshop</a></h3>
+      <a href="shop.html?category=tools#products" data-department="workshop" data-category="tools">Tools</a>
+      <a href="shop.html?category=maintenance#products" data-department="workshop" data-category="maintenance">Cleaning &amp; care</a>
+    </div>
+  </div>
+</nav></details>
         <div class="shop-layout">
           <aside class="filter-panel" id="filters" aria-label="Product filters">
             <div class="filter-heading">
@@ -89,31 +102,45 @@
                 <option value="gravel">Gravel</option>
                 <option value="mountain">Mountain bike</option>
               </select>
+              <label for="department">Department</label>
+              <select id="department">
+                <option value="">All departments</option>
+                <option value="accessories">Accessories</option>
+                <option value="clothing">Clothing &amp; helmets</option>
+                <option value="components">Bike components</option>
+                <option value="wheels">Wheels &amp; tyres</option>
+                <option value="workshop">Workshop</option>
+              </select>
               <label for="product-type">Product type</label>
               <select id="product-type">
-                <option value="">All products</option>
-                <option value="lights">Lights</option>
-                <option value="helmets">Helmets</option>
-                <option value="pedals">Pedals</option>
-                <option value="tyres">Tyres &amp; tubeless</option>
-                <option value="components">Bike components</option>
-                <option value="clothing">Clothing</option>
-                <option value="pumps">Pumps</option>
-                <option value="tools">Tools</option>
-                <option value="maintenance">Cleaning &amp; care</option>
-                <option value="bags">Bags &amp; storage</option>
-                <option value="accessories">Accessories</option>
+                <option value="">All product types</option>
+                <optgroup label="Accessories">
+                  <option value="lights">Lighting</option>
+                  <option value="bags">Bags &amp; storage</option>
+                  <option value="accessories">Bottles &amp; cages</option>
+                  <option value="pumps">Pumps</option>
+                </optgroup>
+                <optgroup label="Clothing &amp; helmets">
+                  <option value="clothing">Cycling clothing</option>
+                  <option value="helmets">Helmets</option>
+                </optgroup>
+                <optgroup label="Bike components">
+                  <option value="components">Bars, grips &amp; other parts</option>
+                  <option value="pedals">Pedals</option>
+                </optgroup>
+                <optgroup label="Wheels &amp; tyres">
+                  <option value="tyres">Tyres &amp; tubeless</option>
+                </optgroup>
+                <optgroup label="Workshop">
+                  <option value="tools">Tools</option>
+                  <option value="maintenance">Cleaning &amp; care</option>
+                </optgroup>
               </select>
-              <label for="product-size">Size / fit</label>
-              <select id="product-size">
-                <option value="">All sizes</option>
-                <option value="small">Small</option>
-                <option value="medium">Medium</option>
-                <option value="large">Large</option>
-                <option value="700x40">700 × 40c tyre</option>
-                <option value="9/16">9/16-inch pedals</option>
-                <option value="standard">Standard fit</option>
+              <div class="size-heading"><label for="product-size">Size / fit</label><button type="button" id="clear-size" hidden>Clear size</button></div>
+              <select id="product-size" aria-describedby="size-help">
+                <option value="">Any size</option>
               </select>
+              <p class="size-help" id="size-help">Choose a department or product type to see relevant sizes.</p>
               <label for="price-range">Price</label>
               <select id="price-range">
                 <option value="">Any price</option>
@@ -135,78 +162,13 @@
           </aside>
           <div class="products-area">
             <p class="filter-feedback" id="filter-feedback" role="status">Showing all example products.</p>
-            <div class="product-grid" id="product-grid">
-              <article class="product-card" id="helmet" data-name="road cycling helmet" data-bike="road gravel" data-type="helmets" data-size="medium" data-brand="veloforge" data-price="34.99" data-stock="true">
-                <a class="product-image" href="shop.html#helmet">
-                  <img src="images/products/helmet.jpg" alt="Cyclist adjusting their cycling helmet" loading="lazy"><span class="product-label">Road favourite</span></a>
-                <div class="product-info">
-                  <p class="product-type">Helmet <span>·</span> Road / Gravel</p>
-                  <h3>Road Cycling Helmet</h3>
-                  <p class="product-description">Lightweight helmet with airflow vents and an adjustable dial.</p>
-                  <p class="product-fit">Example size M, 54–58 cm. Measure your head before choosing.</p>
-                  <div class="product-bottom"><strong>£34.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="helmet">Add to basket <span aria-hidden="true">＋</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="pedals" data-name="flat mtb pedals" data-bike="mountain gravel" data-type="pedals" data-size="9/16" data-brand="veloforge" data-price="24.99" data-stock="true">
-                <a class="product-image" href="shop.html#pedals">
-                  <img src="images/products/pedals.jpg" alt="Close-up of a bicycle pedal and chain gear" loading="lazy"><span class="product-label">Trail ready</span></a>
-                <div class="product-info">
-                  <p class="product-type">Pedals <span>·</span> MTB / Gravel</p>
-                  <h3>Flat MTB Pedals</h3>
-                  <p class="product-description">Wide flat pedals with grip pins for trail and everyday riding.</p>
-                  <p class="product-fit">Example 9/16-inch axle. Check your crank threads first.</p>
-                  <div class="product-bottom"><strong>£24.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="pedals">Add to basket <span aria-hidden="true">＋</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="tyres" data-name="gravel tyre" data-bike="gravel" data-type="tyres" data-size="700x40" data-brand="veloforge" data-price="29.99" data-stock="true">
-                <a class="product-image" href="shop.html#tyres">
-                  <img src="images/products/tyres.jpg" alt="Close-up of bicycle tyre tread and spokes" loading="lazy"><span class="product-label">Gravel pick</span></a>
-                <div class="product-info">
-                  <p class="product-type">Tyres <span>·</span> Gravel</p>
-                  <h3>Gravel Tyre</h3>
-                  <p class="product-description">Mixed-surface tread for gravel paths and tarmac.</p>
-                  <p class="product-fit">700 × 40c (40-622). Check rim size and frame clearance.</p>
-                  <div class="product-bottom"><strong>£29.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="tyres">Add to basket <span aria-hidden="true">＋</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="gloves" data-name="cycling gloves" data-bike="road gravel mountain" data-type="clothing" data-size="small medium large" data-brand="veloforge" data-price="12.99" data-stock="true">
-                <a class="product-image" href="shop.html#gloves">
-                  <img src="images/products/gloves.jpg" alt="Gloved hands holding gravel-bike handlebars" loading="lazy"><span class="product-label">Everyday essential</span></a>
-                <div class="product-info">
-                  <p class="product-type">Clothing <span>·</span> Road / Gravel / MTB</p>
-                  <h3>Cycling Gloves</h3>
-                  <p class="product-description">Comfortable gloves with breathable fabric and padded palms.</p>
-                  <p class="product-fit">Sizes S, M and L. Check your palm measurement.</p>
-                  <div class="product-bottom"><strong>£12.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="gloves">Add to basket <span aria-hidden="true">＋</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="bottle-cage" data-name="bottle cage" data-bike="road gravel mountain" data-type="accessories" data-size="standard" data-brand="veloforge" data-price="8.99" data-stock="true">
-                <a class="product-image" href="shop.html#bottle-cage">
-                  <img src="images/products/bottle-cage.jpg" alt="Water bottles in cages on a bicycle" loading="lazy"><span class="product-label">Under £10</span></a>
-                <div class="product-info">
-                  <p class="product-type">Accessories <span>·</span> Road / Gravel / MTB</p>
-                  <h3>Bottle Cage</h3>
-                  <p class="product-description">Lightweight cage for standard cycling bottles.</p>
-                  <p class="product-fit">Fits frames with standard two-bolt bottle-cage mounts.</p>
-                  <div class="product-bottom"><strong>£8.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="bottle-cage">Add to basket <span aria-hidden="true">＋</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="lights" data-name="lezyne mega drive 2400+ front light" data-bike="road gravel mountain" data-type="lights" data-size="standard" data-brand="lezyne" data-price="99.99" data-stock="true">
+            <div class="catalogue" id="product-grid">
+  <section class="catalogue-department" data-dept="accessories" aria-labelledby="heading-accessories">
+    <h2 class="department-title" id="heading-accessories">Accessories <span class="department-count"></span></h2>
+    <section class="catalogue-group" data-group="lights" aria-labelledby="group-lights">
+      <h3 class="group-title" id="group-lights">Lighting <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="lights" data-name="lezyne mega drive 2400+ front light" data-bike="road gravel mountain" data-type="lights" data-size="" data-brand="lezyne" data-price="99.99" data-stock="true">
                 <a class="product-image" href="shop.html#lights">
                   <img src="images/products/lights.jpg" alt="Lezyne Mega Drive 2400+ front light mounted on drop handlebars" loading="lazy"><span class="product-label">Ride visible</span></a>
                 <div class="product-info">
@@ -220,7 +182,7 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="rear-light" data-name="lezyne strip pro ai alert 400+ rear light" data-bike="road gravel mountain" data-type="lights" data-size="standard" data-brand="lezyne" data-price="49.99" data-stock="true">
+<article class="product-card" id="rear-light" data-name="lezyne strip pro ai alert 400+ rear light" data-bike="road gravel mountain" data-type="lights" data-size="" data-brand="lezyne" data-price="49.99" data-stock="true">
                 <a class="product-image" href="shop.html#rear-light">
                   <img src="images/products/rear-light.jpg" alt="Lezyne Strip Pro Ai Alert 400+ Rear Light" loading="lazy">
                 </a>
@@ -234,7 +196,7 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="light-set" data-name="lezyne hecto drive / femto light set" data-bike="road gravel mountain" data-type="lights" data-size="standard" data-brand="lezyne" data-price="39.99" data-stock="true">
+<article class="product-card" id="light-set" data-name="lezyne hecto drive / femto light set" data-bike="road gravel mountain" data-type="lights" data-size="" data-brand="lezyne" data-price="39.99" data-stock="true">
                 <a class="product-image" href="shop.html#light-set">
                   <img src="images/products/light-set.jpg" alt="Lezyne Hecto Drive / Femto Light Set" loading="lazy">
                 </a>
@@ -248,105 +210,12 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="pocket-pump" data-name="lezyne pocket drive mini pump" data-bike="road gravel" data-type="pumps" data-size="standard" data-brand="lezyne" data-price="24.99" data-stock="true">
-                <a class="product-image" href="shop.html#pocket-pump">
-                  <img src="images/products/pocket-pump.jpg" alt="Lezyne Pocket Drive Mini Pump" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Pumps <span>&middot;</span> Road / Gravel</p>
-                  <h3>Lezyne Pocket Drive Mini Pump</h3>
-                  <p class="product-description">Compact pump to carry on longer rides.</p>
-                  <p class="product-fit">Check valve compatibility.</p>
-                  <div class="product-bottom"><strong>&pound;24.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="pocket-pump">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="floor-pump" data-name="lezyne sport floor drive pump" data-bike="road gravel mountain" data-type="pumps" data-size="standard" data-brand="lezyne" data-price="39.99" data-stock="true">
-                <a class="product-image" href="shop.html#floor-pump">
-                  <img src="images/products/floor-pump.jpg" alt="Lezyne Sport Floor Drive Pump" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Pumps <span>&middot;</span> Road / Gravel / MTB</p>
-                  <h3>Lezyne Sport Floor Drive Pump</h3>
-                  <p class="product-description">Workshop floor pump with a pressure gauge.</p>
-                  <p class="product-fit">Check the valve head and pressure range.</p>
-                  <div class="product-bottom"><strong>&pound;39.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="floor-pump">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="mtb-pump" data-name="lezyne pocket drive hv pump" data-bike="gravel mountain" data-type="pumps" data-size="standard" data-brand="lezyne" data-price="27.99" data-stock="true">
-                <a class="product-image" href="shop.html#mtb-pump">
-                  <img src="images/products/mtb-pump.jpg" alt="Lezyne Pocket Drive HV Pump" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Pumps <span>&middot;</span> Gravel / MTB</p>
-                  <h3>Lezyne Pocket Drive HV Pump</h3>
-                  <p class="product-description">High-volume compact pump for wider tyres.</p>
-                  <p class="product-fit">Check valve compatibility.</p>
-                  <div class="product-bottom"><strong>&pound;27.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="mtb-pump">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="multi-tool" data-name="lezyne v pro 17 multitool" data-bike="road gravel mountain" data-type="tools" data-size="standard" data-brand="lezyne" data-price="29.99" data-stock="true">
-                <a class="product-image" href="shop.html#multi-tool">
-                  <img src="images/products/multi-tool.jpg" alt="Lezyne V Pro 17 Multitool" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Tools <span>&middot;</span> Road / Gravel / MTB</p>
-                  <h3>Lezyne V Pro 17 Multitool</h3>
-                  <p class="product-description">Compact set of bike repair tools.</p>
-                  <p class="product-fit">Check the bolt sizes on your bike.</p>
-                  <div class="product-bottom"><strong>&pound;29.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="multi-tool">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="torque-tool" data-name="lezyne pocket torque drive" data-bike="road gravel mountain" data-type="tools" data-size="standard" data-brand="lezyne" data-price="49.99" data-stock="true">
-                <a class="product-image" href="shop.html#torque-tool">
-                  <img src="images/products/torque-tool.jpg" alt="Lezyne Pocket Torque Drive" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Tools <span>&middot;</span> Road / Gravel / MTB</p>
-                  <h3>Lezyne Pocket Torque Drive</h3>
-                  <p class="product-description">Portable torque tool for workshop jobs.</p>
-                  <p class="product-fit">Follow the torque values printed on your components.</p>
-                  <div class="product-bottom"><strong>&pound;49.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="torque-tool">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="tyre-levers" data-name="lezyne power tyre levers" data-bike="road gravel mountain" data-type="tools" data-size="standard" data-brand="lezyne" data-price="5.99" data-stock="true">
-                <a class="product-image" href="shop.html#tyre-levers">
-                  <img src="images/products/tyre-levers.jpg" alt="Lezyne Power Tyre Levers" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Tools <span>&middot;</span> Road / Gravel / MTB</p>
-                  <h3>Lezyne Power Tyre Levers</h3>
-                  <p class="product-description">Levers for removing tyres during repairs.</p>
-                  <p class="product-fit">Check rim manufacturer guidance before use.</p>
-                  <div class="product-bottom"><strong>&pound;5.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="tyre-levers">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="tubeless-kit" data-name="lezyne pro tubeless repair kit" data-bike="gravel mountain" data-type="tyres" data-size="standard" data-brand="lezyne" data-price="24.99" data-stock="true">
-                <a class="product-image" href="shop.html#tubeless-kit">
-                  <img src="images/products/tubeless-kit.jpg" alt="Lezyne Pro Tubeless Repair Kit" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Tyres &amp; tubeless <span>&middot;</span> Gravel / MTB</p>
-                  <h3>Lezyne Pro Tubeless Repair Kit</h3>
-                  <p class="product-description">Repair kit for punctures on tubeless rides.</p>
-                  <p class="product-fit">For compatible tubeless tyres only.</p>
-                  <div class="product-bottom"><strong>&pound;24.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="tubeless-kit">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="saddle-bag" data-name="lezyne road caddy saddle bag" data-bike="road gravel" data-type="bags" data-size="standard" data-brand="lezyne" data-price="19.99" data-stock="true">
+      </div>
+    </section>
+    <section class="catalogue-group" data-group="bags" aria-labelledby="group-bags">
+      <h3 class="group-title" id="group-bags">Bags &amp; storage <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="saddle-bag" data-name="lezyne road caddy saddle bag" data-bike="road gravel" data-type="bags" data-size="" data-brand="lezyne" data-price="19.99" data-stock="true">
                 <a class="product-image" href="shop.html#saddle-bag">
                   <img src="images/products/saddle-bag.jpg" alt="Lezyne Road Caddy Saddle Bag" loading="lazy">
                 </a>
@@ -360,7 +229,7 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="frame-bag" data-name="lezyne frame caddy bag" data-bike="gravel road mountain" data-type="bags" data-size="standard" data-brand="lezyne" data-price="39.99" data-stock="true">
+<article class="product-card" id="frame-bag" data-name="lezyne frame caddy bag" data-bike="gravel road mountain" data-type="bags" data-size="" data-brand="lezyne" data-price="39.99" data-stock="true">
                 <a class="product-image" href="shop.html#frame-bag">
                   <img src="images/products/frame-bag.jpg" alt="Lezyne Frame Caddy Bag" loading="lazy">
                 </a>
@@ -374,7 +243,7 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="top-tube-bag" data-name="lezyne aero energy caddy" data-bike="road gravel" data-type="bags" data-size="standard" data-brand="lezyne" data-price="24.99" data-stock="true">
+<article class="product-card" id="top-tube-bag" data-name="lezyne aero energy caddy" data-bike="road gravel" data-type="bags" data-size="" data-brand="lezyne" data-price="24.99" data-stock="true">
                 <a class="product-image" href="shop.html#top-tube-bag">
                   <img src="images/products/top-tube-bag.jpg" alt="Lezyne Aero Energy Caddy" loading="lazy">
                 </a>
@@ -388,7 +257,26 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="bottle" data-name="muc-off elite fly water bottle" data-bike="road gravel mountain" data-type="accessories" data-size="standard" data-brand="mucoff" data-price="9.99" data-stock="true">
+      </div>
+    </section>
+    <section class="catalogue-group" data-group="accessories" aria-labelledby="group-accessories">
+      <h3 class="group-title" id="group-accessories">Bottles &amp; cages <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="bottle-cage" data-name="bottle cage" data-bike="road gravel mountain" data-type="accessories" data-size="" data-brand="veloforge" data-price="8.99" data-stock="true">
+                <a class="product-image" href="shop.html#bottle-cage">
+                  <img src="images/products/bottle-cage.jpg" alt="Water bottles in cages on a bicycle" loading="lazy"><span class="product-label">Under £10</span></a>
+                <div class="product-info">
+                  <p class="product-type">Accessories <span>·</span> Road / Gravel / MTB</p>
+                  <h3>Bottle Cage</h3>
+                  <p class="product-description">Lightweight cage for standard cycling bottles.</p>
+                  <p class="product-fit">Fits frames with standard two-bolt bottle-cage mounts.</p>
+                  <div class="product-bottom"><strong>£8.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="bottle-cage">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="bottle" data-name="muc-off elite fly water bottle" data-bike="road gravel mountain" data-type="accessories" data-size="" data-brand="mucoff" data-price="9.99" data-stock="true">
                 <a class="product-image" href="shop.html#bottle">
                   <img src="images/products/bottle.jpg" alt="Muc-Off Elite Fly Water Bottle" loading="lazy">
                 </a>
@@ -402,77 +290,77 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="bike-cleaner" data-name="muc-off bike cleaner" data-bike="road gravel mountain" data-type="maintenance" data-size="standard" data-brand="mucoff" data-price="11.99" data-stock="true">
-                <a class="product-image" href="shop.html#bike-cleaner">
-                  <img src="images/products/bike-cleaner.jpg" alt="Muc-Off Bike Cleaner" loading="lazy">
+      </div>
+    </section>
+    <section class="catalogue-group" data-group="pumps" aria-labelledby="group-pumps">
+      <h3 class="group-title" id="group-pumps">Pumps <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="pocket-pump" data-name="lezyne pocket drive mini pump" data-bike="road gravel" data-type="pumps" data-size="" data-brand="lezyne" data-price="24.99" data-stock="true">
+                <a class="product-image" href="shop.html#pocket-pump">
+                  <img src="images/products/pocket-pump.jpg" alt="Lezyne Pocket Drive Mini Pump" loading="lazy">
                 </a>
                 <div class="product-info">
-                  <p class="product-type">Cleaning &amp; care <span>&middot;</span> Road / Gravel / MTB</p>
-                  <h3>Muc-Off Bike Cleaner</h3>
-                  <p class="product-description">Cleaner for washing dirt off your bike.</p>
-                  <p class="product-fit">Follow the instructions on the bottle.</p>
-                  <div class="product-bottom"><strong>&pound;11.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="bike-cleaner">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="chain-cleaner" data-name="muc-off bio chain cleaner 400ml" data-bike="road gravel mountain" data-type="maintenance" data-size="standard" data-brand="mucoff" data-price="12.99" data-stock="true">
-                <a class="product-image" href="shop.html#chain-cleaner">
-                  <img src="images/products/chain-cleaner.jpg" alt="Muc-Off Bio Chain Cleaner 400ml" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Cleaning &amp; care <span>&middot;</span> Road / Gravel / MTB</p>
-                  <h3>Muc-Off Bio Chain Cleaner 400ml</h3>
-                  <p class="product-description">Cleaner for removing dirt from chains.</p>
-                  <p class="product-fit">Keep cleaning fluids away from braking surfaces.</p>
-                  <div class="product-bottom"><strong>&pound;12.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="chain-cleaner">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="brush-set" data-name="muc-off premium brush set" data-bike="road gravel mountain" data-type="maintenance" data-size="standard" data-brand="mucoff" data-price="19.99" data-stock="true">
-                <a class="product-image" href="shop.html#brush-set">
-                  <img src="images/products/brush-set.jpg" alt="Muc-Off Premium Brush Set" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Cleaning &amp; care <span>&middot;</span> Road / Gravel / MTB</p>
-                  <h3>Muc-Off Premium Brush Set</h3>
-                  <p class="product-description">Three brushes for washing hard-to-reach areas.</p>
-                  <p class="product-fit">Use a suitable brush for each surface.</p>
-                  <div class="product-bottom"><strong>&pound;19.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="brush-set">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="sealant" data-name="muc-off road and gravel tubeless sealant" data-bike="road gravel" data-type="tyres" data-size="standard" data-brand="mucoff" data-price="14.99" data-stock="true">
-                <a class="product-image" href="shop.html#sealant">
-                  <img src="images/products/sealant.jpg" alt="Muc-Off Road and Gravel Tubeless Sealant" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Tyres &amp; tubeless <span>&middot;</span> Road / Gravel</p>
-                  <h3>Muc-Off Road and Gravel Tubeless Sealant</h3>
-                  <p class="product-description">Sealant for tubeless road and gravel tyres.</p>
-                  <p class="product-fit">Check tyre and rim compatibility.</p>
-                  <div class="product-bottom"><strong>&pound;14.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="sealant">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="valves" data-name="muc-off v2 tubeless valves" data-bike="road gravel mountain" data-type="tyres" data-size="standard" data-brand="mucoff" data-price="24.99" data-stock="true">
-                <a class="product-image" href="shop.html#valves">
-                  <img src="images/products/valves.jpg" alt="Muc-Off V2 Tubeless Valves" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Tyres &amp; tubeless <span>&middot;</span> Road / Gravel / MTB</p>
-                  <h3>Muc-Off V2 Tubeless Valves</h3>
-                  <p class="product-description">Replacement valves for tubeless wheels.</p>
-                  <p class="product-fit">Match the valve length to rim depth.</p>
+                  <p class="product-type">Pumps <span>&middot;</span> Road / Gravel</p>
+                  <h3>Lezyne Pocket Drive Mini Pump</h3>
+                  <p class="product-description">Compact pump to carry on longer rides.</p>
+                  <p class="product-fit">Check valve compatibility.</p>
                   <div class="product-bottom"><strong>&pound;24.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="valves">Add to basket <span aria-hidden="true">+</span></button>
+                    <button class="product-action add-to-cart" type="button" data-add="pocket-pump">Add to basket <span aria-hidden="true">+</span></button>
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="jersey" data-name="muc-off short sleeve rider jersey" data-bike="mountain gravel" data-type="clothing" data-size="small medium large" data-brand="mucoff" data-price="39.99" data-stock="true">
+<article class="product-card" id="floor-pump" data-name="lezyne sport floor drive pump" data-bike="road gravel mountain" data-type="pumps" data-size="" data-brand="lezyne" data-price="39.99" data-stock="true">
+                <a class="product-image" href="shop.html#floor-pump">
+                  <img src="images/products/floor-pump.jpg" alt="Lezyne Sport Floor Drive Pump" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Pumps <span>&middot;</span> Road / Gravel / MTB</p>
+                  <h3>Lezyne Sport Floor Drive Pump</h3>
+                  <p class="product-description">Workshop floor pump with a pressure gauge.</p>
+                  <p class="product-fit">Check the valve head and pressure range.</p>
+                  <div class="product-bottom"><strong>&pound;39.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="floor-pump">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="mtb-pump" data-name="lezyne pocket drive hv pump" data-bike="gravel mountain" data-type="pumps" data-size="" data-brand="lezyne" data-price="27.99" data-stock="true">
+                <a class="product-image" href="shop.html#mtb-pump">
+                  <img src="images/products/mtb-pump.jpg" alt="Lezyne Pocket Drive HV Pump" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Pumps <span>&middot;</span> Gravel / MTB</p>
+                  <h3>Lezyne Pocket Drive HV Pump</h3>
+                  <p class="product-description">High-volume compact pump for wider tyres.</p>
+                  <p class="product-fit">Check valve compatibility.</p>
+                  <div class="product-bottom"><strong>&pound;27.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="mtb-pump">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+      </div>
+    </section>
+  </section>
+  <section class="catalogue-department" data-dept="clothing" aria-labelledby="heading-clothing">
+    <h2 class="department-title" id="heading-clothing">Clothing &amp; helmets <span class="department-count"></span></h2>
+    <section class="catalogue-group" data-group="clothing" aria-labelledby="group-clothing">
+      <h3 class="group-title" id="group-clothing">Cycling clothing <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="gloves" data-name="cycling gloves" data-bike="road gravel mountain" data-type="clothing" data-size="clothing-s clothing-m clothing-l" data-brand="veloforge" data-price="12.99" data-stock="true">
+                <a class="product-image" href="shop.html#gloves">
+                  <img src="images/products/gloves.jpg" alt="Gloved hands holding gravel-bike handlebars" loading="lazy"><span class="product-label">Everyday essential</span></a>
+                <div class="product-info">
+                  <p class="product-type">Clothing <span>·</span> Road / Gravel / MTB</p>
+                  <h3>Cycling Gloves</h3>
+                  <p class="product-description">Comfortable gloves with breathable fabric and padded palms.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> S – Small / M – Medium / L – Large</p>
+                  <p class="product-fit">Sizes S, M and L. Check your palm measurement.</p>
+                  <div class="product-bottom"><strong>£12.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="gloves">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="jersey" data-name="muc-off short sleeve rider jersey" data-bike="mountain gravel" data-type="clothing" data-size="clothing-s clothing-m clothing-l" data-brand="mucoff" data-price="39.99" data-stock="true">
                 <a class="product-image" href="shop.html#jersey">
                   <img src="images/products/jersey.jpg" alt="Muc-Off Short Sleeve Rider Jersey" loading="lazy">
                 </a>
@@ -480,13 +368,14 @@
                   <p class="product-type">Clothing <span>&middot;</span> MTB / Gravel</p>
                   <h3>Muc-Off Short Sleeve Rider Jersey</h3>
                   <p class="product-description">Short-sleeve riding jersey.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> S – Small / M – Medium / L – Large</p>
                   <p class="product-fit">Check the manufacturer size guide.</p>
                   <div class="product-bottom"><strong>&pound;39.99</strong>
                     <button class="product-action add-to-cart" type="button" data-add="jersey">Add to basket <span aria-hidden="true">+</span></button>
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="mtb-shorts" data-name="muc-off mountain bike shorts" data-bike="mountain" data-type="clothing" data-size="small" data-brand="mucoff" data-price="49.99" data-stock="true">
+<article class="product-card" id="mtb-shorts" data-name="muc-off mountain bike shorts" data-bike="mountain" data-type="clothing" data-size="clothing-s" data-brand="mucoff" data-price="49.99" data-stock="true">
                 <a class="product-image" href="shop.html#mtb-shorts">
                   <img src="images/products/mtb-shorts.jpg" alt="Muc-Off Mountain Bike Shorts" loading="lazy">
                 </a>
@@ -494,13 +383,14 @@
                   <p class="product-type">Clothing <span>&middot;</span> MTB</p>
                   <h3>Muc-Off Mountain Bike Shorts</h3>
                   <p class="product-description">Mountain bike riding shorts.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> S – Small</p>
                   <p class="product-fit">Check waist measurement and available sizes.</p>
                   <div class="product-bottom"><strong>&pound;49.99</strong>
                     <button class="product-action add-to-cart" type="button" data-add="mtb-shorts">Add to basket <span aria-hidden="true">+</span></button>
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="socks" data-name="muc-off bolt cycling socks" data-bike="road gravel mountain" data-type="clothing" data-size="standard" data-brand="mucoff" data-price="12.99" data-stock="true">
+<article class="product-card" id="socks" data-name="muc-off bolt cycling socks" data-bike="road gravel mountain" data-type="clothing" data-size="" data-brand="mucoff" data-price="12.99" data-stock="true">
                 <a class="product-image" href="shop.html#socks">
                   <img src="images/products/socks.jpg" alt="Muc-Off Bolt Cycling Socks" loading="lazy">
                 </a>
@@ -514,7 +404,35 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="bar-tape" data-name="wolf tooth supple lite bar tape" data-bike="road gravel" data-type="components" data-size="standard" data-brand="wolf" data-price="29.99" data-stock="true">
+      </div>
+    </section>
+    <section class="catalogue-group" data-group="helmets" aria-labelledby="group-helmets">
+      <h3 class="group-title" id="group-helmets">Helmets <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="helmet" data-name="road cycling helmet" data-bike="road gravel" data-type="helmets" data-size="helmet-m" data-brand="veloforge" data-price="34.99" data-stock="true">
+                <a class="product-image" href="shop.html#helmet">
+                  <img src="images/products/helmet.jpg" alt="Cyclist adjusting their cycling helmet" loading="lazy"><span class="product-label">Road favourite</span></a>
+                <div class="product-info">
+                  <p class="product-type">Helmet <span>·</span> Road / Gravel</p>
+                  <h3>Road Cycling Helmet</h3>
+                  <p class="product-description">Lightweight helmet with airflow vents and an adjustable dial.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> M (54–58 cm)</p>
+                  <p class="product-fit">Example size M, 54–58 cm. Measure your head before choosing.</p>
+                  <div class="product-bottom"><strong>£34.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="helmet">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+      </div>
+    </section>
+  </section>
+  <section class="catalogue-department" data-dept="components" aria-labelledby="heading-components">
+    <h2 class="department-title" id="heading-components">Bike components <span class="department-count"></span></h2>
+    <section class="catalogue-group" data-group="components" aria-labelledby="group-components">
+      <h3 class="group-title" id="group-components">Bars, grips &amp; other parts <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="bar-tape" data-name="wolf tooth supple lite bar tape" data-bike="road gravel" data-type="components" data-size="" data-brand="wolf" data-price="29.99" data-stock="true">
                 <a class="product-image" href="shop.html#bar-tape">
                   <img src="images/products/bar-tape.jpg" alt="Wolf Tooth Supple Lite Bar Tape" loading="lazy">
                 </a>
@@ -528,7 +446,7 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="grips" data-name="wolf tooth karv grips v2" data-bike="mountain" data-type="components" data-size="standard" data-brand="wolf" data-price="24.99" data-stock="true">
+<article class="product-card" id="grips" data-name="wolf tooth karv grips v2" data-bike="mountain" data-type="components" data-size="" data-brand="wolf" data-price="24.99" data-stock="true">
                 <a class="product-image" href="shop.html#grips">
                   <img src="images/products/grips.jpg" alt="Wolf Tooth Karv Grips V2" loading="lazy">
                 </a>
@@ -542,35 +460,7 @@
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="clipless-pedals" data-name="wolf tooth del gravel clipless pedals" data-bike="gravel road" data-type="pedals" data-size="9/16" data-brand="wolf" data-price="129.99" data-stock="true">
-                <a class="product-image" href="shop.html#clipless-pedals">
-                  <img src="images/products/clipless-pedals.jpg" alt="Wolf Tooth DEL Gravel Clipless Pedals" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Pedals <span>&middot;</span> Gravel / Road</p>
-                  <h3>Wolf Tooth DEL Gravel Clipless Pedals</h3>
-                  <p class="product-description">Clipless pedals for gravel riding.</p>
-                  <p class="product-fit">Use compatible cleats and crank threads.</p>
-                  <div class="product-bottom"><strong>&pound;129.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="clipless-pedals">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="flat-trail-pedals" data-name="wolf tooth waveform flat pedals" data-bike="mountain gravel" data-type="pedals" data-size="9/16" data-brand="wolf" data-price="79.99" data-stock="true">
-                <a class="product-image" href="shop.html#flat-trail-pedals">
-                  <img src="images/products/flat-trail-pedals.jpg" alt="Wolf Tooth Waveform Flat Pedals" loading="lazy">
-                </a>
-                <div class="product-info">
-                  <p class="product-type">Pedals <span>&middot;</span> MTB / Gravel</p>
-                  <h3>Wolf Tooth Waveform Flat Pedals</h3>
-                  <p class="product-description">Platform pedals for trail riding.</p>
-                  <p class="product-fit">Check crank thread size.</p>
-                  <div class="product-bottom"><strong>&pound;79.99</strong>
-                    <button class="product-action add-to-cart" type="button" data-add="flat-trail-pedals">Add to basket <span aria-hidden="true">+</span></button>
-                  </div>
-                </div>
-              </article>
-              <article class="product-card" id="chainring" data-name="wolf tooth 104 bcd chainring" data-bike="mountain" data-type="components" data-size="standard" data-brand="wolf" data-price="49.99" data-stock="true">
+<article class="product-card" id="chainring" data-name="wolf tooth 104 bcd chainring" data-bike="mountain" data-type="components" data-size="104-bcd" data-brand="wolf" data-price="49.99" data-stock="true">
                 <a class="product-image" href="shop.html#chainring">
                   <img src="images/products/chainring.jpg" alt="Wolf Tooth 104 BCD Chainring" loading="lazy">
                 </a>
@@ -578,13 +468,14 @@
                   <p class="product-type">Bike components <span>&middot;</span> MTB</p>
                   <h3>Wolf Tooth 104 BCD Chainring</h3>
                   <p class="product-description">Replacement chainring for compatible cranks.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> 104 mm BCD</p>
                   <p class="product-fit">Check bolt circle diameter, chain and gearing.</p>
                   <div class="product-bottom"><strong>&pound;49.99</strong>
                     <button class="product-action add-to-cart" type="button" data-add="chainring">Add to basket <span aria-hidden="true">+</span></button>
                   </div>
                 </div>
               </article>
-              <article class="product-card" id="seat-clamp" data-name="wolf tooth dual bolt seatpost clamp" data-bike="road gravel mountain" data-type="components" data-size="standard" data-brand="wolf" data-price="24.99" data-stock="true">
+<article class="product-card" id="seat-clamp" data-name="wolf tooth dual bolt seatpost clamp" data-bike="road gravel mountain" data-type="components" data-size="" data-brand="wolf" data-price="24.99" data-stock="true">
                 <a class="product-image" href="shop.html#seat-clamp">
                   <img src="images/products/seat-clamp.jpg" alt="Wolf Tooth Dual Bolt Seatpost Clamp" loading="lazy">
                 </a>
@@ -598,7 +489,222 @@
                   </div>
                 </div>
               </article>
-            </div>
+      </div>
+    </section>
+    <section class="catalogue-group" data-group="pedals" aria-labelledby="group-pedals">
+      <h3 class="group-title" id="group-pedals">Pedals <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="pedals" data-name="flat mtb pedals" data-bike="mountain gravel" data-type="pedals" data-size="9/16" data-brand="veloforge" data-price="24.99" data-stock="true">
+                <a class="product-image" href="shop.html#pedals">
+                  <img src="images/products/pedals.jpg" alt="Close-up of a bicycle pedal and chain gear" loading="lazy"><span class="product-label">Trail ready</span></a>
+                <div class="product-info">
+                  <p class="product-type">Pedals <span>·</span> MTB / Gravel</p>
+                  <h3>Flat MTB Pedals</h3>
+                  <p class="product-description">Wide flat pedals with grip pins for trail and everyday riding.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> 9/16-inch pedal thread</p>
+                  <p class="product-fit">Example 9/16-inch axle. Check your crank threads first.</p>
+                  <div class="product-bottom"><strong>£24.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="pedals">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="clipless-pedals" data-name="wolf tooth del gravel clipless pedals" data-bike="gravel road" data-type="pedals" data-size="9/16" data-brand="wolf" data-price="129.99" data-stock="true">
+                <a class="product-image" href="shop.html#clipless-pedals">
+                  <img src="images/products/clipless-pedals.jpg" alt="Wolf Tooth DEL Gravel Clipless Pedals" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Pedals <span>&middot;</span> Gravel / Road</p>
+                  <h3>Wolf Tooth DEL Gravel Clipless Pedals</h3>
+                  <p class="product-description">Clipless pedals for gravel riding.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> 9/16-inch pedal thread</p>
+                  <p class="product-fit">Use compatible cleats and crank threads.</p>
+                  <div class="product-bottom"><strong>&pound;129.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="clipless-pedals">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="flat-trail-pedals" data-name="wolf tooth waveform flat pedals" data-bike="mountain gravel" data-type="pedals" data-size="9/16" data-brand="wolf" data-price="79.99" data-stock="true">
+                <a class="product-image" href="shop.html#flat-trail-pedals">
+                  <img src="images/products/flat-trail-pedals.jpg" alt="Wolf Tooth Waveform Flat Pedals" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Pedals <span>&middot;</span> MTB / Gravel</p>
+                  <h3>Wolf Tooth Waveform Flat Pedals</h3>
+                  <p class="product-description">Platform pedals for trail riding.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> 9/16-inch pedal thread</p>
+                  <p class="product-fit">Check crank thread size.</p>
+                  <div class="product-bottom"><strong>&pound;79.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="flat-trail-pedals">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+      </div>
+    </section>
+  </section>
+  <section class="catalogue-department" data-dept="wheels" aria-labelledby="heading-wheels">
+    <h2 class="department-title" id="heading-wheels">Wheels &amp; tyres <span class="department-count"></span></h2>
+    <section class="catalogue-group" data-group="tyres" aria-labelledby="group-tyres">
+      <h3 class="group-title" id="group-tyres">Tyres &amp; tubeless <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="tyres" data-name="gravel tyre" data-bike="gravel" data-type="tyres" data-size="700x40" data-brand="veloforge" data-price="29.99" data-stock="true">
+                <a class="product-image" href="shop.html#tyres">
+                  <img src="images/products/tyres.jpg" alt="Close-up of bicycle tyre tread and spokes" loading="lazy"><span class="product-label">Gravel pick</span></a>
+                <div class="product-info">
+                  <p class="product-type">Tyres <span>·</span> Gravel</p>
+                  <h3>Gravel Tyre</h3>
+                  <p class="product-description">Mixed-surface tread for gravel paths and tarmac.</p>
+                  <p class="product-sizes"><span>Size / fit:</span> 700 × 40c (40-622)</p>
+                  <p class="product-fit">700 × 40c (40-622). Check rim size and frame clearance.</p>
+                  <div class="product-bottom"><strong>£29.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="tyres">Add to basket <span aria-hidden="true">＋</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="tubeless-kit" data-name="lezyne pro tubeless repair kit" data-bike="gravel mountain" data-type="tyres" data-size="" data-brand="lezyne" data-price="24.99" data-stock="true">
+                <a class="product-image" href="shop.html#tubeless-kit">
+                  <img src="images/products/tubeless-kit.jpg" alt="Lezyne Pro Tubeless Repair Kit" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Tyres &amp; tubeless <span>&middot;</span> Gravel / MTB</p>
+                  <h3>Lezyne Pro Tubeless Repair Kit</h3>
+                  <p class="product-description">Repair kit for punctures on tubeless rides.</p>
+                  <p class="product-fit">For compatible tubeless tyres only.</p>
+                  <div class="product-bottom"><strong>&pound;24.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="tubeless-kit">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="sealant" data-name="muc-off road and gravel tubeless sealant" data-bike="road gravel" data-type="tyres" data-size="" data-brand="mucoff" data-price="14.99" data-stock="true">
+                <a class="product-image" href="shop.html#sealant">
+                  <img src="images/products/sealant.jpg" alt="Muc-Off Road and Gravel Tubeless Sealant" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Tyres &amp; tubeless <span>&middot;</span> Road / Gravel</p>
+                  <h3>Muc-Off Road and Gravel Tubeless Sealant</h3>
+                  <p class="product-description">Sealant for tubeless road and gravel tyres.</p>
+                  <p class="product-fit">Check tyre and rim compatibility.</p>
+                  <div class="product-bottom"><strong>&pound;14.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="sealant">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="valves" data-name="muc-off v2 tubeless valves" data-bike="road gravel mountain" data-type="tyres" data-size="" data-brand="mucoff" data-price="24.99" data-stock="true">
+                <a class="product-image" href="shop.html#valves">
+                  <img src="images/products/valves.jpg" alt="Muc-Off V2 Tubeless Valves" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Tyres &amp; tubeless <span>&middot;</span> Road / Gravel / MTB</p>
+                  <h3>Muc-Off V2 Tubeless Valves</h3>
+                  <p class="product-description">Replacement valves for tubeless wheels.</p>
+                  <p class="product-fit">Match the valve length to rim depth.</p>
+                  <div class="product-bottom"><strong>&pound;24.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="valves">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+      </div>
+    </section>
+  </section>
+  <section class="catalogue-department" data-dept="workshop" aria-labelledby="heading-workshop">
+    <h2 class="department-title" id="heading-workshop">Workshop <span class="department-count"></span></h2>
+    <section class="catalogue-group" data-group="tools" aria-labelledby="group-tools">
+      <h3 class="group-title" id="group-tools">Tools <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="multi-tool" data-name="lezyne v pro 17 multitool" data-bike="road gravel mountain" data-type="tools" data-size="" data-brand="lezyne" data-price="29.99" data-stock="true">
+                <a class="product-image" href="shop.html#multi-tool">
+                  <img src="images/products/multi-tool.jpg" alt="Lezyne V Pro 17 Multitool" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Tools <span>&middot;</span> Road / Gravel / MTB</p>
+                  <h3>Lezyne V Pro 17 Multitool</h3>
+                  <p class="product-description">Compact set of bike repair tools.</p>
+                  <p class="product-fit">Check the bolt sizes on your bike.</p>
+                  <div class="product-bottom"><strong>&pound;29.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="multi-tool">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="torque-tool" data-name="lezyne pocket torque drive" data-bike="road gravel mountain" data-type="tools" data-size="" data-brand="lezyne" data-price="49.99" data-stock="true">
+                <a class="product-image" href="shop.html#torque-tool">
+                  <img src="images/products/torque-tool.jpg" alt="Lezyne Pocket Torque Drive" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Tools <span>&middot;</span> Road / Gravel / MTB</p>
+                  <h3>Lezyne Pocket Torque Drive</h3>
+                  <p class="product-description">Portable torque tool for workshop jobs.</p>
+                  <p class="product-fit">Follow the torque values printed on your components.</p>
+                  <div class="product-bottom"><strong>&pound;49.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="torque-tool">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="tyre-levers" data-name="lezyne power tyre levers" data-bike="road gravel mountain" data-type="tools" data-size="" data-brand="lezyne" data-price="5.99" data-stock="true">
+                <a class="product-image" href="shop.html#tyre-levers">
+                  <img src="images/products/tyre-levers.jpg" alt="Lezyne Power Tyre Levers" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Tools <span>&middot;</span> Road / Gravel / MTB</p>
+                  <h3>Lezyne Power Tyre Levers</h3>
+                  <p class="product-description">Levers for removing tyres during repairs.</p>
+                  <p class="product-fit">Check rim manufacturer guidance before use.</p>
+                  <div class="product-bottom"><strong>&pound;5.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="tyre-levers">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+      </div>
+    </section>
+    <section class="catalogue-group" data-group="maintenance" aria-labelledby="group-maintenance">
+      <h3 class="group-title" id="group-maintenance">Cleaning &amp; care <span class="group-count"></span></h3>
+      <div class="product-grid">
+<article class="product-card" id="bike-cleaner" data-name="muc-off bike cleaner" data-bike="road gravel mountain" data-type="maintenance" data-size="" data-brand="mucoff" data-price="11.99" data-stock="true">
+                <a class="product-image" href="shop.html#bike-cleaner">
+                  <img src="images/products/bike-cleaner.jpg" alt="Muc-Off Bike Cleaner" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Cleaning &amp; care <span>&middot;</span> Road / Gravel / MTB</p>
+                  <h3>Muc-Off Bike Cleaner</h3>
+                  <p class="product-description">Cleaner for washing dirt off your bike.</p>
+                  <p class="product-fit">Follow the instructions on the bottle.</p>
+                  <div class="product-bottom"><strong>&pound;11.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="bike-cleaner">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="chain-cleaner" data-name="muc-off bio chain cleaner 400ml" data-bike="road gravel mountain" data-type="maintenance" data-size="" data-brand="mucoff" data-price="12.99" data-stock="true">
+                <a class="product-image" href="shop.html#chain-cleaner">
+                  <img src="images/products/chain-cleaner.jpg" alt="Muc-Off Bio Chain Cleaner 400ml" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Cleaning &amp; care <span>&middot;</span> Road / Gravel / MTB</p>
+                  <h3>Muc-Off Bio Chain Cleaner 400ml</h3>
+                  <p class="product-description">Cleaner for removing dirt from chains.</p>
+                  <p class="product-fit">Keep cleaning fluids away from braking surfaces.</p>
+                  <div class="product-bottom"><strong>&pound;12.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="chain-cleaner">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+<article class="product-card" id="brush-set" data-name="muc-off premium brush set" data-bike="road gravel mountain" data-type="maintenance" data-size="" data-brand="mucoff" data-price="19.99" data-stock="true">
+                <a class="product-image" href="shop.html#brush-set">
+                  <img src="images/products/brush-set.jpg" alt="Muc-Off Premium Brush Set" loading="lazy">
+                </a>
+                <div class="product-info">
+                  <p class="product-type">Cleaning &amp; care <span>&middot;</span> Road / Gravel / MTB</p>
+                  <h3>Muc-Off Premium Brush Set</h3>
+                  <p class="product-description">Three brushes for washing hard-to-reach areas.</p>
+                  <p class="product-fit">Use a suitable brush for each surface.</p>
+                  <div class="product-bottom"><strong>&pound;19.99</strong>
+                    <button class="product-action add-to-cart" type="button" data-add="brush-set">Add to basket <span aria-hidden="true">+</span></button>
+                  </div>
+                </div>
+              </article>
+      </div>
+    </section>
+  </section>
+</div>
             <div class="empty-results" id="empty-results" hidden>
               <h3>Nothing matches those filters.</h3>
               <p>Try a different search or clear the filters.</p>

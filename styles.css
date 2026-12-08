@@ -529,16 +529,13 @@ body { font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .race-wheel { position:absolute;bottom:18px;left:18px;width:82px;height:82px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 12px #0076ff88);rotate:var(--wheel-angle,0deg); }
 .race-stats { display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,80px);padding:36px max(24px,calc((100vw - 1200px)/2));background:#0b1220;color:#f3f6fb;border-top:1px solid #2e3a4a; }
 .race-stat { display:grid;gap:4px; } .race-stat strong {color:#65b5ff;font-size:2.6rem;letter-spacing:-.06em;line-height:1;} .race-stat span { font-size:.8rem;font-weight:700;color:#d8e5f8; }
-.spin-section { display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:44px;margin:40px auto;background:#0b1220;color:white;border-radius:20px;overflow:hidden; }
-.spin-section p {color:#c9d7e9;} .spin-section canvas {width:100%;height:auto;display:block;touch-action:pan-y;cursor:grab;background:radial-gradient(ellipse,#233d66,#0b1220 72%);border-radius:16px; }
-.spin-section canvas:active {cursor:grabbing;} .spin-controls {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;} .spin-controls button {background:#0054b9;color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:700;}
 .basket-flight {position:fixed;z-index:10000;pointer-events:none;object-fit:cover;border-radius:12px;box-shadow:0 8px 32px #0076ff55;}
 @view-transition { navigation:auto; }
 ::view-transition-old(root) { animation:page-out .20s ease-in both; }
 ::view-transition-new(root) { animation:page-in .32s ease-out both; }
 @keyframes page-out {to {opacity:0;transform:translateY(-8px);}}
 @keyframes page-in {from {opacity:0;transform:translateY(10px);}}
-@media(max-width:600px) {.spin-section {grid-template-columns:1fr;padding:22px;gap:16px;} .race-wheel {width:54px;height:54px;} }
+@media(max-width:600px) {.race-wheel {width:54px;height:54px;} }
 @media(prefers-reduced-motion:reduce) { .race-spotlight,.race-particles {display:none;} .home-banner,.shop-intro,.about-banner {animation:none;} .banner-photo > img {translate:none;rotate:none;scale:1;} .magnetic {translate:none;} ::view-transition-old(root),::view-transition-new(root) {animation:none;} }
 
 /* Genuine manufacturer photography is displayed without cropping. */

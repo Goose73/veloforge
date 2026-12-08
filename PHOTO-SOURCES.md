@@ -35,7 +35,7 @@ VeloForge is a coursework prototype with sample prices and availability. Manufac
 
 ## Expanded VeloForge sample range — genuine product photography (7 December 2026)
 
-The 66 additional listings now use matched photographs from product manufacturers. Each photograph is saved locally in `images/products`; sample prices and stock are demonstration values, not a live retail feed. Copyright belongs to the manufacturer or photographer; permission for public commercial reuse has not been verified. The interactive wheel remains an original illustrative canvas model.
+The 66 additional listings now use matched photographs from product manufacturers. Each photograph is saved locally in `images/products`; sample prices and stock are demonstration values, not a live retail feed. Copyright belongs to the manufacturer or photographer; permission for public commercial reuse has not been verified.
 
 | Local image | Product | Official product page | Image source |
 |---|---|---|---|

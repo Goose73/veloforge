@@ -624,24 +624,6 @@ if (contactForm) {
     hero.after(stats);
     if(motion.matches && "IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,end=Number(el.dataset.count),start=performance.now();function tick(t){const f=Math.min((t-start)/800,1);el.textContent=Math.round(end*(1-(1-f)**3));if(f<1&&motion.matches)requestAnimationFrame(tick);else el.textContent=end;}requestAnimationFrame(tick);obs.unobserve(el);});});stats.querySelectorAll("[data-count]").forEach(el=>obs.observe(el));}
   }
-  const catalogue=document.querySelector(".shop-section");
-  if(catalogue){
-    const panel=document.createElement("section");panel.className="container spin-section";
-    panel.innerHTML='<div><p class="subtitle">INTERACTIVE TECH LAB</p><h2>Explore the wheel in 3D.</h2><p>Drag or use the buttons to rotate this illustrative bicycle wheel through 360°. This is a demonstration model, not a photograph of a specific product.</p><div class="spin-controls"><button type="button" data-turn="-30">← Rotate left</button><button type="button" data-turn="30">Rotate right →</button><button type="button" data-turn="0">Reset</button></div></div><canvas width="560" height="360" aria-label="Illustrative 3D bicycle wheel"></canvas>';
-    catalogue.before(panel);
-    const canvas=panel.querySelector("canvas"),ctx=canvas.getContext("2d");let angle=.45,drag=false,last=0;
-    function draw(){
-      if(!ctx)return;
-      ctx.clearRect(0,0,560,360);
-      const p=(x,y,z)=>{const xx=x*Math.cos(angle)+z*Math.sin(angle),zz=-x*Math.sin(angle)+z*Math.cos(angle);const s=620/(620+zz);return [280+xx*s,180+y*s];};
-      const line=(a,b,color,width)=>{ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();};
-      for(let z of [-14,14]){let prev;for(let i=0;i<=96;i++){let t=i/96*Math.PI*2,q=p(Math.cos(t)*128,Math.sin(t)*128,z);if(prev)line(prev,q,"#121923",12);prev=q;}prev=null;for(let i=0;i<=96;i++){let t=i/96*Math.PI*2,q=p(Math.cos(t)*118,Math.sin(t)*118,z);if(prev)line(prev,q,"#65b5ff",3);prev=q;}}
-      for(let i=0;i<24;i++){let t=i/24*Math.PI*2;line(p(0,0,i%2?18:-18),p(Math.cos(t)*118,Math.sin(t)*118,i%2?-14:14),"#a8b4c8",1.7);line(p(Math.cos(t)*128,Math.sin(t)*128,-14),p(Math.cos(t)*128,Math.sin(t)*128,14),"#65758b",3);}
-      line(p(0,0,-27),p(0,0,27),"#dc263e",12);
-    }
-    panel.querySelectorAll("[data-turn]").forEach(b=>b.addEventListener("click",()=>{angle=Number(b.dataset.turn)===0?.45:angle+Number(b.dataset.turn)*Math.PI/180;draw();}));
-    canvas.addEventListener("pointerdown",e=>{drag=true;last=e.clientX;canvas.setPointerCapture(e.pointerId);});canvas.addEventListener("pointermove",e=>{if(drag){angle+=(e.clientX-last)*.012;last=e.clientX;draw();}});["pointerup","pointercancel","lostpointercapture"].forEach(k=>canvas.addEventListener(k,()=>drag=false));draw();
-  }
   document.addEventListener("click",e=>{
     const add=e.target.closest("[data-add]");if(!add||!motion.matches||add.disabled)return;
     const img=add.closest(".product-card")?.querySelector("img"),basket=document.querySelector(".basket-trigger");if(!img||!basket)return;

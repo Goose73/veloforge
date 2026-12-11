@@ -620,10 +620,7 @@ if (contactForm) {
       stars.forEach(s=>{let x=s.x*w,y=s.y*h,dx=x-px,dy=y-py,d=Math.hypot(dx,dy);if(d<120&&d>0){x+=dx/d*(120-d)*.42;y+=dy/d*(120-d)*.42;}ctx.fillStyle=d<120?"#65b5ff":"#a8b4c87a";ctx.beginPath();ctx.arc(x,y,s.r,0,Math.PI*2);ctx.fill();});
     }
     hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;particles();});hero.addEventListener("pointerleave",()=>{px=py=-1000;particles();});addEventListener("resize",particles);particles();
-    const stats=document.createElement("section");stats.className="race-stats";stats.setAttribute("aria-label","Shop range");
-    stats.innerHTML='<div class="race-stat"><strong data-count="3">3</strong><span>Riding types</span></div><div class="race-stat"><strong data-count="5">5</strong><span>Shop departments</span></div><div class="race-stat"><strong data-count="'+Object.keys(products).length+'">'+Object.keys(products).length+'</strong><span>Product listings</span></div>';
-    document.querySelector("#ride-types").after(stats);
-    if(motion.matches && "IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,end=Number(el.dataset.count),start=performance.now();function tick(t){const f=Math.min((t-start)/800,1);el.textContent=Math.round(end*(1-(1-f)**3));if(f<1&&motion.matches)requestAnimationFrame(tick);else el.textContent=end;}requestAnimationFrame(tick);obs.unobserve(el);});});stats.querySelectorAll("[data-count]").forEach(el=>obs.observe(el));}
+
   }
   document.addEventListener("click",e=>{
     const add=e.target.closest("[data-add]");if(!add||!motion.matches||add.disabled)return;

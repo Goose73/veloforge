@@ -265,6 +265,7 @@ if (filterForm && productGrid) {
   }
 
   const params = new URLSearchParams(window.location.search);
+  search.value = params.get("q") || "";
   if (Array.from(department.options).some(o => o.value === params.get("department"))) department.value = params.get("department");
   if (Array.from(productType.options).some(o => o.value === params.get("category"))) {
     productType.value = params.get("category");
@@ -621,7 +622,7 @@ if (contactForm) {
     hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;particles();});hero.addEventListener("pointerleave",()=>{px=py=-1000;particles();});addEventListener("resize",particles);particles();
     const stats=document.createElement("section");stats.className="race-stats";stats.setAttribute("aria-label","Shop range");
     stats.innerHTML='<div class="race-stat"><strong data-count="3">3</strong><span>Riding types</span></div><div class="race-stat"><strong data-count="5">5</strong><span>Shop departments</span></div><div class="race-stat"><strong data-count="'+Object.keys(products).length+'">'+Object.keys(products).length+'</strong><span>Product listings</span></div>';
-    hero.after(stats);
+    document.querySelector("#ride-types").after(stats);
     if(motion.matches && "IntersectionObserver" in window){const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,end=Number(el.dataset.count),start=performance.now();function tick(t){const f=Math.min((t-start)/800,1);el.textContent=Math.round(end*(1-(1-f)**3));if(f<1&&motion.matches)requestAnimationFrame(tick);else el.textContent=end;}requestAnimationFrame(tick);obs.unobserve(el);});});stats.querySelectorAll("[data-count]").forEach(el=>obs.observe(el));}
   }
   document.addEventListener("click",e=>{
@@ -649,3 +650,45 @@ if (contactForm) {
   viewer.querySelector("[data-close-photo]").addEventListener("click",()=>viewer.close());
   viewer.addEventListener("click",event=>{if(event.target===viewer)viewer.close();});
 })();
+
+// Keep one department menu open at a time.
+const storeMenus = [...document.querySelectorAll(".store-menu")];
+storeMenus.forEach(menu => menu.querySelector("summary").addEventListener("click", () => {
+  storeMenus.forEach(other => { if (other !== menu) other.open = false; });
+}));
+document.addEventListener("click", event => {
+  storeMenus.forEach(menu => { if (!menu.contains(event.target)) menu.open = false; });
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const openMenu = storeMenus.find(menu => menu.open);
+  if (openMenu) { openMenu.open = false; openMenu.querySelector("summary").focus(); }
+});
+
+// Change the photo and shop link together when browsing featured collections.
+const heroSwitcher = document.querySelector(".hero-switcher");
+if (heroSwitcher) {
+  const heroImage = document.querySelector(".store-hero .banner-photo img");
+  const heroTitle = document.querySelector(".store-hero h1");
+  const heroIntro = document.querySelector(".store-hero .intro-text");
+  const heroLink = document.querySelector("[data-hero-link]");
+  const heroStatus = heroSwitcher.querySelector("[data-hero-status]");
+  const collections = [
+    { image:heroImage.getAttribute("src"), alt:heroImage.alt, title:heroTitle.textContent, intro:heroIntro.textContent, url:heroLink.getAttribute("href"), label:"Shop all gear" },
+    { image:"images/bikes/road.jpg", alt:"Road cyclist on tarmac", title:"Gear for the open road.", intro:"Find road-ready tyres, lighting and kit for your next ride.", url:"shop.html?bike=road#products", label:"Shop road gear" },
+    { image:"images/bikes/mountain.jpg", alt:"Mountain cyclist on a rocky trail", title:"Ready for the trail.", intro:"Explore bike parts and equipment for mountain riding.", url:"shop.html?bike=mountain#products", label:"Shop mountain bike gear" }
+  ];
+  let slide = 0;
+  heroSwitcher.hidden = false;
+  heroSwitcher.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+    slide = (slide + Number(button.dataset.heroStep) + collections.length) % collections.length;
+    const collection = collections[slide];
+    heroImage.src = collection.image;
+    heroImage.alt = collection.alt;
+    heroTitle.textContent = collection.title;
+    heroIntro.textContent = collection.intro;
+    heroLink.href = collection.url;
+    heroLink.textContent = collection.label;
+    heroStatus.textContent = (slide + 1) + " / " + collections.length;
+  }));
+}

@@ -21,24 +21,53 @@
           <span class="brand-word">VELO<span>FORGE</span></span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> Menu</button>
-        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="shop.html" aria-current="page">Shop</a>
-          <a href="about.html">About / Contact</a>
-        </nav>
+        <form class="store-search" role="search" action="shop.html#products">
+          <label class="visually-hidden" for="store-search">Search the VeloForge catalogue</label>
+          <input id="store-search" name="q" type="search" placeholder="Search parts, brands and accessories" required>
+          <button type="submit">Search</button>
+        </form>
         <button class="basket-trigger" type="button" data-open-cart aria-label="Open basket"><span aria-hidden="true">▣</span> Basket <span class="cart-count" aria-hidden="true">0</span>
         </button>
       </div>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html" aria-current="page">Shop all</a>
+        <details class="store-menu">
+          <summary>Shop by ride</summary>
+          <div class="store-menu-panel">
+            <a href="shop.html?bike=road#products">Road</a>
+            <a href="shop.html?bike=gravel#products">Gravel</a>
+            <a href="shop.html?bike=mountain#products">Mountain bike</a>
+          </div>
+        </details>
+        <details class="store-menu">
+          <summary>Parts</summary>
+          <div class="store-menu-panel">
+            <a href="shop.html?department=components#products">Bike components</a>
+            <a href="shop.html?category=pedals#products">Pedals</a>
+            <a href="shop.html?department=wheels#products">Wheels &amp; tyres</a>
+            <a href="shop.html?department=workshop#products">Workshop</a>
+          </div>
+        </details>
+        <details class="store-menu">
+          <summary>Clothing &amp; gear</summary>
+          <div class="store-menu-panel">
+            <a href="shop.html?department=clothing#products">Clothing &amp; helmets</a>
+            <a href="shop.html?category=helmets#products">Helmets</a>
+            <a href="shop.html?department=accessories#products">Accessories</a>
+            <a href="shop.html?category=lights#products">Lighting</a>
+            <a href="shop.html?category=bags#products">Bags &amp; storage</a>
+            <a href="shop.html?category=pumps#products">Pumps</a>
+          </div>
+        </details>
+        <a href="about.html">About / Contact</a>
+      </nav>
     </header>
     <main id="main">
-      <section class="shop-intro">
+      <section class="shop-intro shop-masthead">
         <div class="container">
-          <p class="subtitle">BIKE PARTS</p>
-          <div class="intro-row">
-            <h1>Gear for every ride<span class="accent">.</span>
-            </h1>
-            <p>Find parts and accessories for your bike. Check the sizes and compatibility notes before choosing.</p>
-          </div>
+          <div><h1>Shop cycling gear</h1><p>Find components, accessories and clothing for your bike and the way you ride.</p></div>
+          <img src="images/bikes/gravel.jpg" alt="Gravel cyclist on a trail" >
         </div>
       </section>
       <section class="container shop-section" id="products">
@@ -61,7 +90,8 @@
             </label>
           </div>
         </div>
-        <details class="shop-directory" open><summary>Browse departments</summary>
+        <nav class="shop-quick-links" aria-label="Popular product categories"><a href="shop.html?category=helmets#products">Helmets</a><a href="shop.html?category=lights#products">Lighting</a><a href="shop.html?category=pedals#products">Pedals</a><a href="shop.html?category=tyres#products">Tyres &amp; tubeless</a><a href="shop.html?category=tools#products">Tools</a></nav>
+        <details class="shop-directory"><summary>Browse departments</summary>
 <nav class="department-menu" aria-label="Shop departments">
   <a class="all-departments" href="shop.html#products" data-department="" data-category="">Shop all products</a>
   <div class="department-links">

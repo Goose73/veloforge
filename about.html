@@ -21,60 +21,76 @@
           <span class="brand-word">VELO<span>FORGE</span></span>
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> Menu</button>
-        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="shop.html">Shop</a>
-          <a href="about.html" aria-current="page">About / Contact</a>
-        </nav>
+        <form class="store-search" role="search" action="shop.html#products">
+          <label class="visually-hidden" for="store-search">Search the VeloForge catalogue</label>
+          <input id="store-search" name="q" type="search" placeholder="Search parts, brands and accessories" required>
+          <button type="submit">Search</button>
+        </form>
         <button class="basket-trigger" type="button" data-open-cart aria-label="Open basket"><span aria-hidden="true">▣</span> Basket <span class="cart-count" aria-hidden="true">0</span>
         </button>
       </div>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop all</a>
+        <details class="store-menu">
+          <summary>Shop by ride</summary>
+          <div class="store-menu-panel">
+            <a href="shop.html?bike=road#products">Road</a>
+            <a href="shop.html?bike=gravel#products">Gravel</a>
+            <a href="shop.html?bike=mountain#products">Mountain bike</a>
+          </div>
+        </details>
+        <details class="store-menu">
+          <summary>Parts</summary>
+          <div class="store-menu-panel">
+            <a href="shop.html?department=components#products">Bike components</a>
+            <a href="shop.html?category=pedals#products">Pedals</a>
+            <a href="shop.html?department=wheels#products">Wheels &amp; tyres</a>
+            <a href="shop.html?department=workshop#products">Workshop</a>
+          </div>
+        </details>
+        <details class="store-menu">
+          <summary>Clothing &amp; gear</summary>
+          <div class="store-menu-panel">
+            <a href="shop.html?department=clothing#products">Clothing &amp; helmets</a>
+            <a href="shop.html?category=helmets#products">Helmets</a>
+            <a href="shop.html?department=accessories#products">Accessories</a>
+            <a href="shop.html?category=lights#products">Lighting</a>
+            <a href="shop.html?category=bags#products">Bags &amp; storage</a>
+            <a href="shop.html?category=pumps#products">Pumps</a>
+          </div>
+        </details>
+        <a href="about.html" aria-current="page">About / Contact</a>
+      </nav>
     </header>
     <main id="main">
       <section class="about-banner">
         <div class="container about-row">
-          <div>
-            <p class="subtitle">ABOUT US</p>
+          <div class="about-story">
             <h1>About VeloForge</h1>
-            <p>VeloForge is a cycling shop concept built around one idea: finding the right bike gear should be simple, whether it's your first upgrade or your fiftieth.</p><a class="button button-primary" href="shop.html">Explore our gear ↗</a>
+            <p>VeloForge brings together parts and accessories for road, gravel and mountain biking, with sizes and fit details to help you choose.</p>
+            <div class="about-actions"><a class="button button-primary" href="shop.html#products">Shop cycling gear</a><a class="button" href="#contact">Get help</a></div>
           </div>
-          <div class="about-photo">
-            <img src="images/cycling/inclusive.jpg" alt="People enjoying cycling and outdoor exercise">
-          </div>
+          <div class="about-photo"><img src="images/cycling/inclusive.jpg" alt="People enjoying cycling and outdoor exercise" ></div>
         </div>
       </section>
-      <section class="container section-space">
-        <div class="section-header">
-          <div>
-            <p class="subtitle">WHY SHOP WITH US</p>
-            <h2>What we offer</h2>
-          </div>
+      <section class="container support-grid" id="contact" aria-labelledby="support-heading">
+        <div class="support-copy">
+          <h2 id="support-heading">How can we help?</h2>
+        <div class="faqs">
+          <details>
+            <summary>How do I know if a part fits my bike?</summary>
+            <p>Check the size and compatibility details on the product card. If you're not sure, ask before buying.</p>
+          </details>
+          <details>
+            <summary>How much is delivery?</summary>
+            <p>This is a coursework prototype, so there are no real deliveries. Any displayed prices are examples.</p>
+          </details>
+          <details>
+            <summary>Can I place an order?</summary>
+            <p>You can add items to the demo basket, but no payments or real orders are taken.</p>
+          </details>
         </div>
-        <div class="values-grid">
-          <article><span>01 /</span>
-            <h3>Riding is for everyone.</h3>
-            <p>From new riders to people who have been cycling for years, everyone should feel welcome.</p>
-          </article>
-          <article><span>02 /</span>
-            <h3>The details matter.</h3>
-            <p>We show sizes and fitting information because buying the wrong part is frustrating.</p>
-          </article>
-          <article><span>03 /</span>
-            <h3>Keep it simple.</h3>
-            <p>Clear categories, easy-to-read product details and a basket that makes sense.</p>
-          </article>
-        </div>
-      </section>
-      <section class="container about-bottom" id="contact">
-        <div class="contact-copy">
-          <p class="subtitle">CONTACT US</p>
-          <h2>Contact VeloForge</h2>
-          <p>Want to know if a part will fit your bike? Leave a message below. This is a school prototype, so nothing is actually sent.</p>
-          <div class="contact-detail"><span aria-hidden="true">↗</span>
-            <div><strong>Product advice</strong>
-              <p>Tyres, brakes, pedals, helmets and more.</p>
-            </div>
-          </div>
         </div>
         <form class="contact-form" id="contact-form">
           <h3>Send an enquiry</h3>
@@ -92,33 +108,12 @@
           </div>
           <label for="message">What would you like to know? <span>*</span>
           </label>
-          <textarea id="message" name="message" rows="5" placeholder="Tell us about your bike or the part you're looking at..." required>
-          </textarea>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us about your bike or the part you're looking at..." required></textarea>
           <button class="button button-dark button-full" type="submit">Send message ↗</button>
           <p class="form-hint">Demo only. Please don't enter real personal details.</p>
           <p class="form-status" id="form-status" role="status">
           </p>
         </form>
-      </section>
-      <section class="container faq-section">
-        <div>
-          <p class="subtitle">HELP</p>
-          <h2>Frequently asked questions</h2>
-        </div>
-        <div class="faqs">
-          <details>
-            <summary>How do I know if a part fits my bike?</summary>
-            <p>Check the size and compatibility details on the product card. If you're not sure, ask before buying.</p>
-          </details>
-          <details>
-            <summary>How much is delivery?</summary>
-            <p>This is a coursework prototype, so there are no real deliveries. Any displayed prices are examples.</p>
-          </details>
-          <details>
-            <summary>Can I place an order?</summary>
-            <p>You can add items to the demo basket, but no payments or real orders are taken.</p>
-          </details>
-        </div>
       </section>
       <section class="container info-boxes">
         <article id="privacy">

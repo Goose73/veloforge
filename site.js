@@ -60,7 +60,17 @@ function addFeedback(button,id){
  };
  if(basketMotionReduced.matches)showAdded();else addTimers.set(button,setTimeout(showAdded,440));
 }
-$('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',String($('nav').classList.toggle('open')))};
+// Mobile navigation: keep the visual icon and expanded state in sync.
+const menuButton=$('menu'),mainNav=$('nav');
+function setMenu(open){mainNav.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open))}
+menuButton.onclick=()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true');
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){
+  setMenu(false);if(getComputedStyle(menuButton).display!=='none')menuButton.focus();
+ }
+});
+mainNav.addEventListener('click',e=>{if(e.target.closest('a')&&menuButton.getAttribute('aria-expanded')==='true')setMenu(false)});
+matchMedia('(max-width: 760px)').addEventListener('change',()=>setMenu(false));
 $('basket-open').onclick=()=>$('basket').showModal();
 $('basket-close').onclick=()=>$('basket').close();
 document.addEventListener('click',e=>{
@@ -185,7 +195,30 @@ if($('products')){
  $('sort').onchange=render;shopRender=render;render();
  if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }
-if($('contact-form'))$('contact-form').addEventListener('submit',e=>{e.preventDefault();e.target.reset();$('status').textContent='Enquiry checked. Online submission is currently unavailable.'});
+// Front-end enquiry demonstration. Never transmit or persist personal details.
+if($('contact-form')){
+ const form=$('contact-form'),preview=$('enquiry-preview'),status=$('status');
+ const fields=['name','email','message'];
+ fields.forEach(id=>$(id).addEventListener('input',()=>{
+  $(id).setCustomValidity('');
+  if(!preview.hidden){preview.hidden=true;status.textContent=''}
+ }));
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  for(const id of fields){
+   if(!$(id).value.trim()){$(id).setCustomValidity('Please enter a value.');$(id).reportValidity();return}
+  }
+  fields.forEach(id=>{$('preview-'+id).textContent=$(id).value.trim()});
+  preview.hidden=false;
+  status.textContent='Enquiry preview ready. Nothing has been sent.';
+  $('enquiry-preview-heading').focus();
+ });
+ $('enquiry-edit').onclick=()=>{preview.hidden=true;status.textContent='';$('message').focus()};
+ $('enquiry-clear').onclick=()=>{
+  form.reset();fields.forEach(id=>{$(id).setCustomValidity('');$('preview-'+id).textContent=''});
+  preview.hidden=true;status.textContent='Enquiry cleared.';$('name').focus();
+ };
+}
 if($('featured')||$('products')){
  // Product information stays available without expanding every card in the grid.
  const details = document.createElement('dialog');

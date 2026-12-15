@@ -308,3 +308,18 @@ dialog[open]{animation:soft-enter .2s var(--ease) both}
 #basket-count{display:inline-block}
 @media(max-width:365px){#basket-open .basket-icon{width:16px;height:16px}#basket-open{gap:3px}}
 @media(prefers-reduced-motion:reduce){.action-icon,.action-letters>span,#basket-count{animation:none!important}}
+
+/* Mobile navigation icon and enquiry preview */
+#menu{min-width:42px;justify-content:center;align-items:center}
+.menu-icon{display:grid;gap:4px;width:19px;flex:none}
+.menu-icon span{display:block;height:2px;background:currentColor;transition:transform .18s var(--ease),opacity .18s}
+#menu[aria-expanded="true"] .menu-icon span:first-child{transform:translateY(6px) rotate(45deg)}
+#menu[aria-expanded="true"] .menu-icon span:nth-child(2){opacity:0}
+#menu[aria-expanded="true"] .menu-icon span:last-child{transform:translateY(-6px) rotate(-45deg)}
+.enquiry-preview{max-width:610px;margin-top:12px;border:1px solid var(--edge);padding:20px;background:var(--surface)}
+.enquiry-preview h3{margin:0 0 8px}
+.enquiry-preview p{color:var(--muted)}
+.enquiry-preview dl{display:grid;grid-template-columns:1fr;gap:3px;margin:12px 0 18px}
+.enquiry-preview dt{font-weight:650}
+.enquiry-preview dd{margin:0 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.enquiry-actions{display:flex;flex-wrap:wrap;gap:8px}

@@ -1,15 +1,57 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Home | VeloForge</title><link rel="stylesheet" href="styles.css"></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header><div class="utility"><a href="about.html">About us</a><a href="about.html#contact">Help</a><a href="about.html#privacy">Privacy</a></div>
-<div class="header-row"><a class="wordmark" href="index.html">VELO<span>FORGE</span></a><form action="shop.html" role="search"><label class="sr" for="global-search">Search catalogue</label><input id="global-search" name="q" type="search" placeholder="What are you looking for?" required><button type="submit">Search</button></form><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><button id="basket-open">Basket (<span id="basket-count">0</span>)</button></div>
-<nav id="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="shop.html?bike=road">Road</a><a href="shop.html?bike=mountain">MTB</a><a href="shop.html?bike=gravel">Gravel</a><a href="shop.html?department=components">Parts</a><a href="shop.html?department=accessories">Accessories</a><a href="shop.html?department=clothing">Clothing</a><a href="shop.html">Shop all</a><a href="about.html#contact">Contact</a></nav></header>
-<main id="main"><section class="intro"><div class="wrap"><h1>Gear for the way you ride.</h1><p>Find bike parts, clothing and accessories for your next road ride, gravel adventure or mountain bike trail.</p><a class="primary" href="shop.html">Explore the shop</a></div></section>
-<section class="wrap section"><h2>Shop by riding type</h2><div class="tiles"><article><h3>Road</h3><p>Kit for everyday miles, long rides and training on tarmac.</p><a href="shop.html?bike=road">Shop road gear</a></article><article><h3>Mountain bike</h3><p>Explore trail-ready components, pedals and protective gear.</p><a href="shop.html?bike=mountain">Shop MTB gear</a></article><article><h3>Gravel</h3><p>Find tyres, bags and accessories for mixed terrain.</p><a href="shop.html?bike=gravel">Shop gravel gear</a></article></div></section>
-<section class="wrap section"><h2>Shop by department</h2><div class="tiles"><article><h3>Accessories</h3><a href="shop.html?department=accessories">Browse accessories</a></article><article><h3>Clothing &amp; helmets</h3><a href="shop.html?department=clothing">Browse clothing &amp; helmets</a></article><article><h3>Bike components</h3><a href="shop.html?department=components">Browse bike components</a></article><article><h3>Wheels &amp; tyres</h3><a href="shop.html?department=wheels">Browse wheels &amp; tyres</a></article><article><h3>Workshop</h3><a href="shop.html?department=workshop">Browse workshop</a></article></div></section>
-<section class="wrap section"><h2>Featured products</h2><div class="tiles" id="featured"></div><a href="shop.html">View all products</a></section>
-<section class="wrap section"><h2>Shop by brand</h2><div class="brand-links"><a href="shop.html?brand=veloforge">VeloForge</a><a href="shop.html?brand=lezyne">Lezyne</a><a href="shop.html?brand=mucoff">Muc-Off</a><a href="shop.html?brand=wolf">Wolf Tooth</a><a href="shop.html?brand=raceface">Race Face</a><a href="shop.html?brand=bell">Bell</a><a href="shop.html?brand=panaracer">Panaracer</a><a href="shop.html?brand=park">Park Tool</a></div></section>
-<section class="wrap section"><h2>Need help choosing?</h2><p>Check the size and fit notes on each listing before choosing a part. If you are not sure, use the enquiry form.</p><a href="about.html#contact">Get help with compatibility</a></section></main>
-<footer><div><strong>VeloForge</strong><p>Parts, clothing and accessories for the way you ride.</p></div><div><a href="shop.html">Shop</a><a href="about.html#contact">Contact</a><a href="about.html#privacy">Privacy</a><a href="about.html#accessibility">Accessibility</a></div><p>College coursework prototype. Sample prices and availability. No real orders or payments.</p></footer>
-<dialog id="basket" aria-labelledby="basket-title"><h2 id="basket-title">Your basket</h2><button id="basket-close">Close</button><div id="basket-items"></div><p>Total: <strong id="total">£0.00</strong></p><p>No payment or order will be taken.</p></dialog>
+<body class="home-page"><a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="header-row"><a class="wordmark" href="index.html" aria-label="VeloForge home"><span class="brand-art"><img id="brand-still" src="brand/veloforge-logo.png" alt="" width="1200" height="600"><video id="brand-motion" muted playsinline preload="auto" aria-hidden="true" hidden><source src="brand/veloforge-logo.webm" type="video/webm"></video></span><span class="brand-name">VELO<span>FORGE</span></span></a><form action="shop.html" role="search"><label class="sr" for="global-search">Search catalogue</label><input id="global-search" name="q" type="search" placeholder="Find parts, kit and accessories" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false"><button type="submit">Search</button><div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions" hidden></div></form><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><button id="basket-open">Basket (<span id="basket-count">0</span>)</button></div>
+<nav id="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="shop.html?bike=road">Road</a><a href="shop.html?bike=mountain">MTB</a><a href="shop.html?bike=gravel">Gravel</a><a href="shop.html?department=components">Parts</a><a href="shop.html?department=accessories">Accessories</a><a href="shop.html?department=clothing">Clothing</a><a href="about.html#contact">Contact</a></nav></header>
+<main id="main"><section class="intro brand-hero hero-carousel" aria-labelledby="hero-heading" aria-roledescription="carousel">
+  <div class="hero-slides" aria-hidden="true">
+    <img class="hero-photo is-active" src="brand/hero-road.jpg" alt="" fetchpriority="high">
+    <img class="hero-photo" src="brand/hero-mountain.jpg" alt="" decoding="async">
+    <img class="hero-photo" src="brand/hero-gravel.jpg" alt="" decoding="async">
+  </div>
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <p class="hero-kicker">ROAD / MTB / GRAVEL</p>
+      <h1 id="hero-heading">Gear for every<br> way you ride</h1>
+      <p>Bike parts, clothing and accessories for wherever the ride takes you.</p>
+      <a class="primary" href="shop.html">Shop cycling gear <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="hero-controls" aria-label="Featured photography controls">
+      <div class="hero-position"><span id="hero-slide-name">Road</span><span id="hero-slide-number">01 / 03</span></div>
+      <div class="hero-navigation">
+        <div class="hero-dots" role="group" aria-label="Choose featured photo">
+          <button type="button" data-hero-slide="0" aria-label="Road photo" aria-pressed="true"></button>
+          <button type="button" data-hero-slide="1" aria-label="Mountain bike photo" aria-pressed="false"></button>
+          <button type="button" data-hero-slide="2" aria-label="Gravel photo" aria-pressed="false"></button>
+        </div>
+        <button type="button" id="hero-pause" aria-label="Pause slideshow" title="Pause slideshow">&#10074;&#10074;</button>
+        <button type="button" id="hero-prev" aria-label="Previous featured photo">&larr;</button>
+        <button type="button" id="hero-next" aria-label="Next featured photo">&rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap section home-rides" aria-labelledby="ride-heading">
+  <h2 id="ride-heading">Shop by riding type</h2>
+  <div class="ride-grid">
+    <a class="ride-tile ride-road" href="shop.html?bike=road">
+      <img src="brand/ride-road.jpg" alt="" loading="lazy" decoding="async">
+      <div class="ride-copy"><h3>Road</h3><p>Kit for everyday miles, long rides and training on tarmac.</p><span class="ride-arrow" aria-hidden="true">&rarr;</span></div>
+    </a>
+    <a class="ride-tile ride-mountain" href="shop.html?bike=mountain">
+      <img src="brand/ride-mountain.jpg" alt="" loading="lazy" decoding="async">
+      <div class="ride-copy"><h3>Mountain bike</h3><p>Explore trail-ready components, pedals and protective gear.</p><span class="ride-arrow" aria-hidden="true">&rarr;</span></div>
+    </a>
+    <a class="ride-tile ride-gravel" href="shop.html?bike=gravel">
+      <img src="brand/ride-gravel.jpg" alt="" loading="lazy" decoding="async">
+      <div class="ride-copy"><h3>Gravel</h3><p>Find tyres, bags and accessories for mixed terrain.</p><span class="ride-arrow" aria-hidden="true">&rarr;</span></div>
+    </a>
+  </div>
+</section>
+<section class="wrap section department-section"><h2>Shop by department</h2><div class="tiles"><article><h3>Accessories</h3><a href="shop.html?department=accessories">Browse accessories</a></article><article><h3>Clothing &amp; helmets</h3><a href="shop.html?department=clothing">Browse clothing &amp; helmets</a></article><article><h3>Bike components</h3><a href="shop.html?department=components">Browse bike components</a></article><article><h3>Wheels &amp; tyres</h3><a href="shop.html?department=wheels">Browse wheels &amp; tyres</a></article><article><h3>Workshop</h3><a href="shop.html?department=workshop">Browse workshop</a></article></div></section>
+<section class="wrap section featured-section"><div class="carousel-heading"><h2>Featured products</h2><div class="carousel-controls"><button type="button" id="featured-prev" aria-label="Previous featured product" aria-controls="featured">&lsaquo;</button><button type="button" id="featured-next" aria-label="Next featured product" aria-controls="featured">&rsaquo;</button></div></div><div class="tiles" id="featured" aria-label="Featured products carousel"></div><a href="shop.html">View all products</a></section>
+<section class="wrap section help-section"><h2>Need help choosing?</h2><p>Check the size and fit notes on each listing before choosing a part. If you are not sure, use the enquiry form.</p><a href="about.html#contact">Get help with compatibility</a></section></main>
+<footer><div><strong>VeloForge</strong><p>Parts, clothing and accessories for EVERY way you ride.</p></div><div class="footer-links"><a href="shop.html">Shop</a><a href="about.html">About us</a><a href="about.html#contact">Help &amp; contact</a><a href="about.html#privacy">Privacy</a><a href="about.html#accessibility">Accessibility</a></div></footer>
+<dialog id="basket" aria-labelledby="basket-title"><div class="basket-heading"><h2 id="basket-title">Your basket</h2><button id="basket-close" aria-label="Close basket">Close</button></div><div id="basket-items"></div><p class="basket-total">Total: <strong id="total">£0.00</strong></p></dialog>
 <script src="catalogue.js"></script><script src="site.js"></script></body></html>

@@ -56,7 +56,7 @@ function addFeedback(button,id){
   addTimers.set(button,setTimeout(()=>{
    button.classList.remove('is-added');button.innerHTML='<span>Add to basket</span>'+basketIcon;
    button.setAttribute('aria-label','Add '+byId[id].name+' to basket');
-  },1000));
+  },3000));
  };
  if(basketMotionReduced.matches)showAdded();else addTimers.set(button,setTimeout(showAdded,440));
 }
@@ -106,7 +106,7 @@ function card(product, featured = false) {
   const photoClass = lifestylePhotos.has(product.id) ? 'product-photo is-lifestyle' : 'product-photo';
   const photo = product.photo ? '<button class="' + photoClass + '" type="button" data-photo="' + id +
     '" aria-label="View photo of ' + photoName + '"><img src="' + esc(product.photo) +
-    '" alt="' + photoName + '" loading="lazy" decoding="async"></button>' : '';
+    '" alt="' + photoName + '" loading="lazy" decoding="async"><span class="photo-hint" aria-hidden="true">View image</span></button>' : '';
   const model = product.photoModel ? '<p class="model-note">Photo details available</p>' : '';
   return '<article class="product-card" id="' + id + '">' + photo +
     '<p class="product-brand">' + esc(brands[product.brand] || product.brand) + '</p>' +

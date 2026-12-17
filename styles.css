@@ -323,3 +323,18 @@ dialog[open]{animation:soft-enter .2s var(--ease) both}
 .enquiry-preview dt{font-weight:650}
 .enquiry-preview dd{margin:0 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
 .enquiry-actions{display:flex;flex-wrap:wrap;gap:8px}
+ 
+/* Gallery discoverability and touch controls */
+.product-photo{position:relative}
+.photo-hint{position:absolute;right:8px;bottom:8px;padding:5px 9px;border-radius:4px;background:#152638;color:#fff;font-size:12px;line-height:1.4}
+.photo-controls button{min-height:44px}
+#photo-view h2{overflow-wrap:anywhere}
+#basket-count{color:#a9d8ff}
+@media(max-width:600px){
+ #photo-view{width:calc(100% - 16px);padding:12px;max-height:90dvh}
+ #photo-view img{max-height:52dvh}
+ .photo-controls button{flex:1;min-width:0;padding:8px 4px}
+ #basket{padding:16px}
+ .basket-line button{min-width:44px;min-height:44px;margin-right:6px}
+ .basket-heading button{min-height:44px}
+}

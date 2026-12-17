@@ -113,7 +113,7 @@ const catalogue = [
     "brand": "lezyne",
     "stock": true,
     "desc": "Compact pump to carry on longer rides.",
-    "fit": "Check valve compatibility.",
+    "fit": "Identify whether your inner tube or tubeless valve is Presta or Schrader. Check the exact pump head supports that valve and that the pump can reach your tyre manufacturer's recommended pressure.",
     "photo": "photos/pocket-pump.jpg"
   },
   {
@@ -126,7 +126,7 @@ const catalogue = [
     "brand": "lezyne",
     "stock": true,
     "desc": "High-volume compact pump for wider tyres.",
-    "fit": "Check valve compatibility.",
+    "fit": "Identify whether your inner tube or tubeless valve is Presta or Schrader. Check the exact pump head supports that valve and that the pump can reach your tyre manufacturer's recommended pressure.",
     "photo": "photos/mtb-pump.jpg"
   },
   {
@@ -139,7 +139,7 @@ const catalogue = [
     "brand": "lezyne",
     "stock": true,
     "desc": "Workshop floor pump with a pressure gauge.",
-    "fit": "Check the valve head and pressure range.",
+    "fit": "Identify your valve type (Presta or Schrader), check the pump head supports it, and compare the gauge range with your tyre manufacturer's recommended pressure.",
     "photo": "photos/floor-pump.jpg"
   },
   {

@@ -323,7 +323,7 @@ dialog[open]{animation:soft-enter .2s var(--ease) both}
 .enquiry-preview dt{font-weight:650}
 .enquiry-preview dd{margin:0 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
 .enquiry-actions{display:flex;flex-wrap:wrap;gap:8px}
- 
+
 /* Gallery discoverability and touch controls */
 .product-photo{position:relative}
 .photo-hint{position:absolute;right:8px;bottom:8px;padding:5px 9px;border-radius:4px;background:#152638;color:#fff;font-size:12px;line-height:1.4}

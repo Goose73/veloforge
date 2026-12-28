@@ -1,5 +1,5 @@
 /* VeloForge source acknowledgement (15 December 2026)
-   AI-assisted implementation using ChatGPT. Visual design inspiration: https://bike-room.com/
+   Visual design inspiration: https://bike-room.com/
    Basket animation inspiration: https://freefrontend.com/code/2026-07-01-trash-bin-letter-disposal-delete-button/
    General inspiration: https://freefrontend.com/ . Custom implementation, not copied source.
    Full references: 01 - Hand-in/Task 3/Evidence/Development and Sources/CSS and JavaScript References.csv
